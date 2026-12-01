@@ -38,8 +38,3 @@ export function NextProject({ current }: { current: string }) {
     </nav>
   );
 }
-
-/** 2px reading-progress line across the top of a case study. CSS only. */
-export function ReadingProgress() {
-  return <div className="vg-read-progress" aria-hidden="true" />;
-}

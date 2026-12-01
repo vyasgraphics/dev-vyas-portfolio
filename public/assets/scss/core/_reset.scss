@@ -136,14 +136,8 @@ body {
     font-feature-settings: "zero";
 
 
-    &::-webkit-scrollbar {
-        width: 4px; //
-    }
-
-    &::-webkit-scrollbar-thumb {
-        cursor: grab;
-        background-color: var(--primary);
-    }
+    // No custom page scrollbar: the green one was removed on 1 Dec 2026.
+    // Mirrored in css/styles.css.
 
 
 }

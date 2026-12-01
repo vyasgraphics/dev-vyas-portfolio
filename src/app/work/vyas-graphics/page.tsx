@@ -3,7 +3,7 @@ import { pageMetadata } from "@/lib/pageMetadata";
 import { Children } from "react";
 import Image from "next/image";
 import { BackLink } from "@/components/BackLink";
-import { NextProject, ReadingProgress } from "@/components/NextProject";
+import { NextProject } from "@/components/NextProject";
 import { SectionNav } from "@/components/SectionNav";
 import { CountUpStat } from "@/components/CountUpStat";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -778,7 +778,6 @@ export default function VyasGraphicsWorkPage() {
         <div aria-hidden style={{ height: "45vh" }} />
       </div>
       <BackToTop />
-      <ReadingProgress />
 
       <style>{`
         @keyframes vg-hero-in {

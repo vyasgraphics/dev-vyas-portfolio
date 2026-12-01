@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/pageMetadata";
 import { BackLink } from "@/components/BackLink";
-import { NextProject, ReadingProgress } from "@/components/NextProject";
+import { NextProject } from "@/components/NextProject";
 import { SectionBox } from "@/components/SectionBox";
 import { BackToTop } from "@/components/BackToTop";
 import { FloatingTiltToggle } from "@/components/FloatingTiltToggle";
@@ -501,7 +501,6 @@ export default function MoveAppWorkPage() {
         <div aria-hidden style={{ height: "45vh" }} />
       </div>
       <BackToTop />
-      <ReadingProgress />
       <FloatingTiltToggle />
     </div>
   );

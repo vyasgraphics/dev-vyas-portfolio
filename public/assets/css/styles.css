@@ -294,13 +294,8 @@ body {
   text-rendering: optimizeLegibility;
   font-feature-settings: "zero";
 }
-body::-webkit-scrollbar {
-  width: 4px;
-}
-body::-webkit-scrollbar-thumb {
-  cursor: grab;
-  background-color: var(--primary);
-}
+/* No custom page scrollbar: the green one was removed on 1 Dec 2026 and the
+   browser's own is used. Mirrored in scss/core/_reset.scss. */
 
 img {
   max-width: 100%;
@@ -11483,36 +11478,6 @@ html, body {
     inset: -7px;
     border-radius: 50%;
   }
-}
-
-/* ── Case study reading progress ──
-   A 2px line across the top of the viewport tracking how far through the
-   page the reader is. Scroll-driven, so it costs no JS and stays in exact
-   step with Lenis (which scrolls the real document). Hidden entirely where
-   scroll timelines are not supported rather than shown frozen at zero. */
-.vg-read-progress {
-  display: none;
-}
-@supports (animation-timeline: scroll()) {
-  .vg-read-progress {
-    display: block;
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 2px;
-    z-index: 1000;
-    pointer-events: none;
-    background: linear-gradient(90deg, #00C853, #00DE51);
-    box-shadow: 0 0 8px rgba(0, 222, 81, 0.45);
-    transform-origin: 0 50%;
-    transform: scaleX(0);
-    animation: vg-read-progress linear both;
-    animation-timeline: scroll(root block);
-  }
-}
-@keyframes vg-read-progress {
-  to { transform: scaleX(1); }
 }
 
 /* ── Contact form: a short shake on a field that failed validation ──
