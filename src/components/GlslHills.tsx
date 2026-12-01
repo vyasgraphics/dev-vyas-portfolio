@@ -1,5 +1,6 @@
 "use client";
 
+import { isMotionPaused } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 
 // Animated GLSL "hills" - a 256x256 plane displaced in the vertex shader by
@@ -472,7 +473,8 @@ export function GlslHills({ className, cameraZ = 125, speed = 0.5 }: Props) {
             last = now;
             // A backgrounded tab or a long main-thread block can hand back a
             // huge delta on the next frame, which would jump the terrain.
-            time += Math.min(delta, 0.1) * speed;
+            // the reader can hold the terrain still (lib/motion.ts)
+            if (!isMotionPaused()) time += Math.min(delta, 0.1) * speed;
 
             draw();
         };

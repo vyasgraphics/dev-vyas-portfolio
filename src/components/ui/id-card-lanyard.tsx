@@ -202,7 +202,7 @@ const CSS = `
 .idcl-qr-block img{ width:min(168px, 100%); height:auto; aspect-ratio:1; min-height:0; flex-shrink:1; border-radius:8px; object-fit:contain; pointer-events:none; }
 .idcl-scan{ margin:0; text-align:center; font-size:11px; line-height:1.5; color:rgba(255,255,255,.6); }
 .idcl-scan b{ display:block; font-size:13px; color:rgba(255,255,255,.9); }
-.idcl-scan a{ color:#00DE51; }
+.idcl-scan a{ display:inline-block; padding:5px 0; color:#00DE51; }
 
 .idcl-connect{ display:flex; align-items:center; justify-content:space-between; padding-top:12px; border-top:1px solid rgba(255,255,255,.1); flex-shrink:0; }
 .idcl-connect > span{ font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:rgba(255,255,255,.6); }

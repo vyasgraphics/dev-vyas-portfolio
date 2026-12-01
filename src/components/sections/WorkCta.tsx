@@ -1,5 +1,6 @@
 "use client";
 
+import { isMotionPaused, subscribeMotion } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { smoothScrollTo } from "@/lib/smoothScroll";
@@ -167,15 +168,22 @@ export function WorkCta() {
         };
 
         build();
+        // the reader can hold the pointer still (lib/motion.ts)
+        const follow = () => tl?.paused(isMotionPaused());
+        follow();
+        const unsubscribe = subscribeMotion(follow);
 
-        const resizeObserver = new ResizeObserver(build);
+        const resizeObserver = new ResizeObserver(() => {
+            build();
+            follow();
+        });
         resizeObserver.observe(stage);
 
         // A timeline set to repeat forever otherwise keeps ticking for the
         // whole visit, including while this card is nowhere near the screen.
         const intersectionObserver = new IntersectionObserver(
             ([entry]) => {
-                if (entry.isIntersecting) tl?.play();
+                if (entry.isIntersecting && !isMotionPaused()) tl?.play();
                 else tl?.pause();
             },
             { threshold: 0 }
@@ -183,6 +191,7 @@ export function WorkCta() {
         intersectionObserver.observe(stage);
 
         return () => {
+            unsubscribe();
             resizeObserver.disconnect();
             intersectionObserver.disconnect();
             tl?.kill();

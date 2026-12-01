@@ -185,7 +185,8 @@ const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[
 
 export default function MoveAppWorkPage() {
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+    <main style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+        <span id="content" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
@@ -502,6 +503,6 @@ export default function MoveAppWorkPage() {
       </div>
       <BackToTop />
       <FloatingTiltToggle />
-    </div>
+    </main>
   );
 }

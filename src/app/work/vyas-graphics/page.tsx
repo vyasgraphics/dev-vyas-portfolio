@@ -276,7 +276,8 @@ function Caption({ children }: { children: React.ReactNode }) {
 
 export default function VyasGraphicsWorkPage() {
   return (
-    <div id="vg-top" style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+    <main id="vg-top" style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+        <span id="content" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
@@ -782,6 +783,6 @@ export default function VyasGraphicsWorkPage() {
           .vg-hero-in { animation: none; }
         }
       `}</style>
-    </div>
+    </main>
   );
 }

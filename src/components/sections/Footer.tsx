@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { smoothScrollTo } from "@/lib/smoothScroll";
 
 export function Footer() {
@@ -72,6 +73,14 @@ export function Footer() {
           <span className="text text-body-3 letter-space--05 fw-medium">Get in touch</span>
           <span className="ic-wrap"><i className="icon icon-arrow-right-top" /></span>
         </a>
+        <Link
+          href="/play"
+          prefetch={false}
+          className="vg-play-link"
+          onClick={() => sessionStorage.setItem("lastActiveSection", "#footer")}
+        >
+          Take a break: play Design review, a five level game
+        </Link>
       </div>
 
       <div className="br-line" style={{ marginTop: "40px" }} />

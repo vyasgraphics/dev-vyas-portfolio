@@ -1,5 +1,6 @@
 "use client";
 
+import { isMotionPaused } from "@/lib/motion";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import Image from "next/image";
 
@@ -129,7 +130,7 @@ export function ArcGallery({ images }: { images: ArcImage[] }) {
                     velocity = 0;
                 }
             } else if (!drag?.moving) {
-                const pace = still || !playingRef.current || fanning ? 0 : DRIFT;
+                const pace = still || !playingRef.current || fanning || isMotionPaused() ? 0 : DRIFT;
                 velocity = still ? 0 : velocity + (pace - velocity) * EASE_TO_DRIFT;
                 position += velocity;
             }
@@ -304,7 +305,7 @@ export function ArcGallery({ images }: { images: ArcImage[] }) {
                 {playing ? "Pause the gallery" : "Play the gallery"}
             </button>
 
-            <div ref={stageRef} className="vg-arc-stage" tabIndex={0} aria-label="Gallery. Use the left and right arrow keys to move through it.">
+            <div ref={stageRef} className="vg-arc-stage" role="group" tabIndex={0} aria-label="Gallery. Use the left and right arrow keys to move through it.">
                 <div className="vg-arc-disc" aria-hidden="true" />
                 <div className="vg-arc-pivot">
                     {ring.map((img, i) => {

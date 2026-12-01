@@ -3,6 +3,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import BootstrapClient from "@/hooks/BootstrapClient";
 import SmoothScroll from "@/hooks/SmoothScroll";
+import { PageControls } from "@/components/PageControls";
 import "./globals.scss";
 
 export const metadata: Metadata = {
@@ -69,6 +70,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <body className="dark-mode dark-v3" suppressHydrationWarning>
                 <BootstrapClient />
                 <SmoothScroll>
+                    <PageControls />
                     <ThemeProvider>{children}</ThemeProvider>
                 </SmoothScroll>
             </body>

@@ -17,7 +17,7 @@ import { DistractionInteractionChart } from "@/components/DistractionInteraction
 
 export const metadata: Metadata = pageMetadata({
   title: "Distraction Resistance & Complex User Interfaces",
-  description: "MSc HCI research with 42 participants, testing whether a person's ability to resist distraction predicts their performance on complex, cluttered interfaces.",
+  description: "MSc HCI research with 42 participants on whether the ability to resist distraction predicts performance on complex, cluttered interfaces.",
   path: "/work/dissertation",
 });
 
@@ -196,7 +196,8 @@ const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[
 
 export default function DissertationWorkPage() {
   return (
-    <div style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+    <main style={{ minHeight: "100vh", background: "#0a0a0a", color: "#fff" }}>
+        <span id="content" />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
@@ -512,6 +513,6 @@ export default function DissertationWorkPage() {
       </div>
       <BackToTop />
       <FloatingTiltToggle />
-    </div>
+    </main>
   );
 }

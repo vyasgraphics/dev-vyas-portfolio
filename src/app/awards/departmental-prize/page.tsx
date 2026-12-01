@@ -25,6 +25,7 @@ export const metadata: Metadata = {
 export default function DepartmentalPrizePage() {
   return (
     <main style={{ background: "#0a0a0a", minHeight: "100vh" }}>
+        <span id="content" />
       {/* The letter is an image inside an animated scene, so its words are
           repeated here for screen readers. */}
       <div className="visually-hidden">

@@ -1,5 +1,6 @@
 "use client";
 
+import { isMotionPaused } from "@/lib/motion";
 import { useEffect, useRef } from "react";
 
 // Drifting particle field plus a cursor-following glow, ported from a
@@ -139,6 +140,11 @@ export function HighlightCard({ children, quantity = 90, className = "", cardRef
         };
 
         const step = () => {
+            // paused by the reader: leave the last frame on screen
+            if (isMotionPaused()) {
+                frame = requestAnimationFrame(step);
+                return;
+            }
             ctx.clearRect(0, 0, width, height);
 
             for (const c of circles) {

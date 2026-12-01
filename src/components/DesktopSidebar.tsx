@@ -97,7 +97,7 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
   };
 
   return (
-    <div className={`sidebar-tools ${positionClass}${pastHeroOnMobile ? " vg-tools-past-hero" : ""}`}>
+    <nav aria-label="Page sections" className={`sidebar-tools ${positionClass}${pastHeroOnMobile ? " vg-tools-past-hero" : ""}`}>
       <div className="nav-top" />
       <ul className="nav-list">
         {navItems.map((item, i) => (
@@ -106,9 +106,11 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
               href={item.href}
               className={`item-link scroll-link${activeHref === item.href ? " active" : ""}`}
               onClick={(e) => scrollTo(e, item.href)}
+              aria-label={item.label}
+              aria-current={activeHref === item.href ? "true" : undefined}
             >
-              <i className={`icon ${item.icon}`} />
-              <p className="tool-tip text-caption">{item.label}</p>
+              <i className={`icon ${item.icon}`} aria-hidden="true" />
+              <p className="tool-tip text-caption" aria-hidden="true">{item.label}</p>
             </a>
           </li>
         ))}
@@ -118,6 +120,6 @@ export function DesktopSidebar({ positionClass = "pst-v1" }: DesktopSidebarProps
           <i className="icon icon-arrow-top" />
         </a>
       </div>
-    </div>
+    </nav>
   );
 }

@@ -120,8 +120,23 @@ export function BeforeAfterSlider({
         {afterLabel}
       </span>
 
-      {/* drag handle */}
-      <div style={{
+      {/* drag handle, also a keyboard slider */}
+      <div
+        className="vg-ba-handle"
+        role="slider"
+        tabIndex={0}
+        aria-label={`Compare ${beforeLabel} with ${afterLabel}`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(position)}
+        aria-valuetext={`${Math.round(position)}% ${beforeLabel}`}
+        onKeyDown={(e) => {
+          const steps: Record<string, number> = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, Home: -100, End: 100 };
+          if (!(e.key in steps)) return;
+          e.preventDefault();
+          setPosition((p) => Math.min(100, Math.max(0, p + steps[e.key])));
+        }}
+        style={{
         position: "absolute", top: 0, bottom: 0, left: `${position}%`,
         width: "3px", background: "#00DE51",
         transform: "translateX(-1.5px)", pointerEvents: "none",

@@ -1,5 +1,6 @@
 "use client";
 
+import { isMotionPaused } from "@/lib/motion";
 import { useEffect } from "react";
 
 export function useHeadlineRotate() {
@@ -49,6 +50,11 @@ export function useHeadlineRotate() {
 
     const hideWord = (word: Element) => {
       if (cancelled) return;
+      // paused by the reader: keep this word and look again shortly
+      if (isMotionPaused()) {
+        timers.push(setTimeout(() => hideWord(word), 500));
+        return;
+      }
       const next = takeNext(word);
       const headline = word.closest(".animationtext");
       if (!headline) return;

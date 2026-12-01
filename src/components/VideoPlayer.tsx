@@ -197,6 +197,21 @@ export function VideoPlayer({
           ref={progressRef}
           className="vg-vp-progress"
           onPointerDown={(e) => startSeek(e.clientX)}
+          role="slider"
+          tabIndex={0}
+          aria-label="Seek"
+          aria-valuemin={0}
+          aria-valuemax={Math.round(duration)}
+          aria-valuenow={Math.round(current)}
+          aria-valuetext={`${formatTime(current)} of ${formatTime(duration)}`}
+          onKeyDown={(e) => {
+            const v = videoRef.current;
+            const steps: Record<string, number> = { ArrowLeft: -5, ArrowDown: -5, ArrowRight: 5, ArrowUp: 5, Home: -duration, End: duration };
+            if (!v || !(e.key in steps)) return;
+            e.preventDefault();
+            v.currentTime = Math.min(duration, Math.max(0, v.currentTime + steps[e.key]));
+            setCurrent(v.currentTime);
+          }}
         >
           <div className="vg-vp-progress-track">
             <div className="vg-vp-progress-fill" style={{ width: `${pct}%` }} />

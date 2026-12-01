@@ -13,6 +13,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main className="vg-404">
+        <span id="content" />
       <div className="vg-404-inner">
         <p className="vg-404-code">Error 404</p>
         <h1 className="vg-404-title">This page doesn&apos;t exist, or it has moved.</h1>

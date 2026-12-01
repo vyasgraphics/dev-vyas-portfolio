@@ -76,6 +76,7 @@ export function MobileMenu() {
                   <a
                     href={item.href}
                     className="item-link scroll-link"
+                    aria-label={item.label}
                     onClick={(e) => {
                         e.preventDefault();
                         handleNavClick(item.href);
