@@ -18,6 +18,7 @@ import { InstagramButton } from "@/components/InstagramButton";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { BackToTop } from "@/components/BackToTop";
 import AutoRepeatMarquee from "@/components/AutoRepeatMarquee";
+import { ArcGallery } from "@/components/ArcGallery";
 
 export const metadata: Metadata = pageMetadata({
   title: "Vyas Graphics - Brand Identity & Sports Media",
@@ -350,20 +351,8 @@ export default function VyasGraphicsWorkPage() {
         </div>
       </div>
 
-      <div className="vg-hero-in vg-tilt-gallery" style={{ marginBottom: "36px", padding: "34px 0" }}>
-        <AutoRepeatMarquee direction="left" pauseOnHover={false} speed={26} gap={24} repeat={3}>
-          {GALLERY_IMAGES.map((img) => (
-            <div key={img.src} className="vg-tilt-card vg-card">
-              <Image
-                src={`${IMG}/${img.src}`}
-                alt={img.alt}
-                width={img.w}
-                height={img.h}
-                style={{ height: "260px", width: "auto", display: "block", borderRadius: "10px" }}
-              />
-            </div>
-          ))}
-        </AutoRepeatMarquee>
+      <div className="vg-hero-in" style={{ marginBottom: "36px" }}>
+        <ArcGallery images={GALLERY_IMAGES.map(({ src, alt, w, h }) => ({ src: `${IMG}/${src}`, alt, width: w, height: h }))} />
       </div>
 
       <div className="vg-case-page" style={{ margin: "0 auto", padding: "0 24px 100px" }}>

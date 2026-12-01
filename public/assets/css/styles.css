@@ -12666,3 +12666,172 @@ html, body {
   font-size: 14px;
   font-weight: 600;
 }
+
+/* ══════════════════════════════════════════════════════════
+   ARC GALLERY (ArcGallery.tsx) - work/vyas-graphics
+   Images fanned round a wheel whose hub sits far below the strip. The script
+   writes each card's rotation and --vg-near (how central it is). CSS only,
+   no SCSS twin.
+   ══════════════════════════════════════════════════════════ */
+.vg-arc {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vg-arc-stage {
+  /* Card height: follows the screen's width, and never takes more than two
+     thirds of its height. The radius multiple matches ArcGallery.tsx. */
+  --vg-arc-h: clamp(236px, 72vw, 400px);
+  --vg-arc-r: calc(var(--vg-arc-h) * 3.8);
+  --vg-arc-gap: 14.5;
+  position: relative;
+  width: 100%;
+  height: calc(var(--vg-arc-h) + 108px);
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  /* Cards dissolve at the sides, as the old strip did. */
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 7%, #000 93%, transparent);
+}
+@supports (height: 1svh) {
+  .vg-arc-stage {
+    --vg-arc-h: min(clamp(236px, 72vw, 400px), 66svh);
+  }
+}
+.vg-arc-stage:focus-visible {
+  outline: 2px solid #00DE51;
+  outline-offset: -4px;
+}
+.vg-arc-stage.is-dragging,
+.vg-arc-stage.is-dragging .vg-arc-card {
+  cursor: grabbing;
+}
+/* ...and into the page at the foot, so none ends in a hard cut. */
+.vg-arc-stage::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 56px;
+  z-index: 300;
+  background: linear-gradient(to bottom, rgba(10, 10, 10, 0), #0a0a0a 92%);
+  pointer-events: none;
+}
+/* The wheel under the cards, concentric with their path. */
+.vg-arc-disc {
+  --vg-arc-d: calc((var(--vg-arc-r) - var(--vg-arc-h) * 0.4) * 2);
+  position: absolute;
+  top: calc(28px + var(--vg-arc-h) * 0.9);
+  left: 50%;
+  width: var(--vg-arc-d);
+  height: var(--vg-arc-d);
+  margin-left: calc(var(--vg-arc-d) / -2);
+  border-radius: 50%;
+  border-top: 1px solid rgba(0, 222, 81, 0.5);
+  background: radial-gradient(ellipse at 50% 0%, rgba(0, 222, 81, 0.16), rgba(255, 255, 255, 0.025) 14%, transparent 30%);
+  pointer-events: none;
+}
+/* The hub: every card turns about this point. */
+.vg-arc-pivot {
+  position: absolute;
+  top: calc(28px + var(--vg-arc-h) / 2 + var(--vg-arc-r));
+  left: 50%;
+  width: 0;
+  height: 0;
+  /* Arrival: the stack rises into place before it fans out. */
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* Only hidden once the script is running, so without it the fan is simply
+   there. */
+.vg-arc-stage.is-ready:not(.is-in) .vg-arc-pivot {
+  opacity: 0;
+  transform: translateY(60px);
+}
+.vg-arc-card {
+  --vg-arc-w: calc(var(--vg-arc-h) * var(--vg-ratio, 0.78));
+  position: absolute;
+  top: calc((var(--vg-arc-r) + var(--vg-arc-h) / 2) * -1);
+  left: calc(var(--vg-arc-w) / -2);
+  width: var(--vg-arc-w);
+  height: var(--vg-arc-h);
+  transform-origin: 50% calc(var(--vg-arc-r) + var(--vg-arc-h) / 2);
+  cursor: pointer;
+}
+.vg-arc-face {
+  position: absolute;
+  inset: 0;
+  display: block;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #141414;
+  box-shadow: 0 16px 36px -14px rgba(0, 0, 0, 0.8);
+  filter: brightness(calc(0.66 + 0.34 * var(--vg-near, 0)));
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.vg-arc-face img {
+  object-fit: cover;
+  pointer-events: none;
+}
+/* Hairline rim on every card; the green one fades in towards the centre. */
+.vg-arc-face::before,
+.vg-arc-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  pointer-events: none;
+}
+.vg-arc-face::after {
+  border-color: rgba(0, 222, 81, 0.65);
+  box-shadow: inset 0 0 22px -6px rgba(0, 222, 81, 0.35);
+  opacity: var(--vg-near, 0);
+}
+@media (hover: hover) {
+  .vg-arc-card:hover .vg-arc-face {
+    transform: translateY(-18px);
+    filter: brightness(1);
+    box-shadow: 0 26px 50px -18px rgba(0, 222, 81, 0.45);
+  }
+  .vg-arc-card:hover .vg-arc-face::after {
+    opacity: 1;
+  }
+}
+.vg-arc-card:active .vg-arc-face {
+  transform: scale(0.97);
+}
+/* Shown only to keyboard users, over the top of the gallery. */
+.vg-arc .vg-arc-pause:not(:focus):not(:focus-within) {
+  position: absolute !important;
+}
+.vg-arc .vg-arc-pause:focus {
+  position: absolute;
+  top: 4px;
+  z-index: 320;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  outline: 2px solid #00DE51;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg-arc-stage .vg-arc-pivot {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .vg-arc-face {
+    transition: none;
+  }
+}
