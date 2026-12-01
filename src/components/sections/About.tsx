@@ -1,3 +1,6 @@
+"use client";
+
+import Link from "next/link";
 import { awards } from "@/data/awards";
 
 export function About() {
@@ -29,15 +32,9 @@ export function About() {
         them, and handovers developers can build from without guesswork.
       </p>
       <ul className="award-list tf-grid-layout md-col-2">
-        {awards.map((a, i) => (
-          <li key={a.name + a.year} className={`scrolling-effect effectBottom${a.featured ? " vg-award-featured" : ""}`} data-delay={i * 0.08}>
-            <a
-              href={a.link}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="award-item"
-              style={{ textDecoration: "none", color: "inherit" }}
-            >
+        {awards.map((a, i) => {
+          const row = (
+            <>
               <div className="left">
                 {a.featured && <p className="vg-award-badge">Award</p>}
                 <h3 className="award_name letter-space--2 text-black-72" style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
@@ -50,9 +47,37 @@ export function About() {
                 <p className="award_desc text-black-56">{a.publisher}</p>
               </div>
               <span className="award_year text-black-72">{a.year}</span>
-            </a>
-          </li>
-        ))}
+            </>
+          );
+          return (
+            <li key={a.name + a.year} className={`scrolling-effect effectBottom${a.featured ? " vg-award-featured" : ""}`} data-delay={i * 0.08}>
+              {a.sameTab ? (
+                // No prefetch: it would pull the letter page's 3D library on to
+                // the homepage.
+                <Link
+                  href={a.link}
+                  prefetch={false}
+                  className="award-item"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                  // So Back returns to this section.
+                  onClick={() => sessionStorage.setItem("lastActiveSection", "#about")}
+                >
+                  {row}
+                </Link>
+              ) : (
+                <a
+                  href={a.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="award-item"
+                  style={{ textDecoration: "none", color: "inherit" }}
+                >
+                  {row}
+                </a>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );

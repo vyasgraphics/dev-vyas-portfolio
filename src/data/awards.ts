@@ -7,6 +7,9 @@ export type Award = {
   /** Spans the full row above the certificates, with a green rim. For
       prizes rather than courses - there should only ever be one or two. */
   featured?: boolean;
+  /** A page on this site, opened in the same tab. Everything else, including
+      files, opens in a new one. */
+  sameTab?: boolean;
 };
 
 export const awards: Award[] = [
@@ -21,6 +24,7 @@ export const awards: Award[] = [
     image: "",
     link: "/awards/departmental-prize",
     featured: true,
+    sameTab: true,
   },
   {
     // Completed 27 Jul 2026, listed on both CVs. Newest certificate, so it
