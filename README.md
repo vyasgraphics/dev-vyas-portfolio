@@ -1,6 +1,6 @@
 # Dev Vyas - Portfolio
 
-Personal portfolio for **Dev Vyas**, a Product & UX/UI Designer based in the United Kingdom.
+Personal portfolio for **Dev Vyas**, a Product & UX/UI Designer based in Leeds, UK.
 
 **Live: [dev-vyas-portfolio.vercel.app](https://dev-vyas-portfolio.vercel.app)**
 
@@ -17,7 +17,7 @@ and code decides whether it ships.
 | Framework | Next.js (App Router), React 19, TypeScript |
 | Styling | Custom CSS + SCSS, Bootstrap 5 grid |
 | Motion | GSAP with ScrollTrigger, Lenis smooth scroll |
-| Graphics | Hand-written WebGL/GLSL terrain on the landing screen |
+| Graphics | WebGL/GLSL terrain, 2D canvas, three.js on the award letter page |
 | Email | Resend, via a validated API route |
 | Hosting | Vercel, deployed from `main` |
 
@@ -25,10 +25,13 @@ and code decides whether it ships.
 
 - **Three case studies** - an MSc research study, a full human-centred design
   lifecycle project, and six years of self-directed brand and motion work
-- **Custom components throughout** - the animated terrain landing screen, the
-  interactive wireframe prototypes on the case study pages, before/after
-  sliders, flipbook cards and the scroll-driven work cards are all built for
-  this site rather than pulled from a library
+- **[Design review](https://dev-vyas-portfolio.vercel.app/play)** - a five level
+  canvas game about spotting usability problems, written for this site
+- **Interactive pieces** - the terrain landing screen, an ID card profile on a
+  lanyard, work cards that stack as you scroll, tool folders, a flipbook shelf,
+  an image gallery, before/after sliders and the wireframe prototypes on the
+  case studies. Several began as reference components and were rebuilt in the
+  site's own styles
 
 ## Running locally
 
@@ -48,12 +51,13 @@ RESEND_API_KEY=your_key_here
 Everything else runs without configuration. `.env*` is gitignored - never
 commit the key.
 
-## Notes
+## Accessibility
 
-Accessibility and correctness are checked before each release: one `h1` per
-page with no skipped heading levels, every image carries alt text, body copy
-clears 4.5:1 contrast, pinch-zoom is never disabled, and all motion respects
-`prefers-reduced-motion`.
+The target is WCAG 2.2 AA: one `h1` per page, alt text on images, body text at
+4.5:1 contrast or better, a skip to content link, a button that pauses moving
+decoration, keyboard controls on the interactive pieces and support for the
+reduced motion setting. Pages have been checked with axe; screen reader testing
+is still to be done.
 
 Copy is British English throughout.
 

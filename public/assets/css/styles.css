@@ -9475,9 +9475,14 @@ html, body {
     --vg-deck-r: 0;
     position: relative;
     flex: 0 0 auto;
-    width: var(--vg-deck-card-w, clamp(200px, calc(80vw / var(--vg-deck-count, 4)), 320px));
+    --vg-deck-w: var(--vg-deck-card-w, clamp(200px, calc(80vw / var(--vg-deck-count, 4)), 320px));
+    width: var(--vg-deck-w);
     aspect-ratio: 4 / 5;
-    margin: 0 -34px;
+    /* Overlap is -34px, tightened only when the row would run past the viewport
+       and scroll the page sideways. 0.3 of a card covers the tilted end corners,
+       the 20px leaves room for a scrollbar, and the 10px is half the 20px flex
+       gap inherited from the .vg-deck fallback rule below. */
+    margin: 0 min(-34px, calc((100vw - 20px - (var(--vg-deck-count, 4) + 0.3) * var(--vg-deck-w)) / (2 * var(--vg-deck-count, 4) - 2) - 10px));
     border-radius: 14px;
     overflow: hidden;
     border: 1px solid rgba(255,255,255,0.12);
@@ -9547,7 +9552,8 @@ html, body {
   /* Open (hover): blur clears, veil clears, cards straighten and spread. */
   .vg-deck:not(.vg-deck-touch):hover .vg-deck-card {
     transform: rotate(0deg);
-    margin: 0 clamp(2px, calc(60px / var(--vg-deck-count, 4)), 12px);
+    /* Same viewport limit as at rest; 0.04 of a card covers the hover scale. */
+    margin: 0 min(clamp(2px, calc(60px / var(--vg-deck-count, 4)), 12px), calc((100vw - 20px - (var(--vg-deck-count, 4) + 0.04) * var(--vg-deck-w)) / (2 * var(--vg-deck-count, 4) - 2) - 10px));
     border-color: rgba(255,255,255,0.2);
   }
   .vg-deck:not(.vg-deck-touch):hover .vg-deck-card img { filter: blur(0px) brightness(1); }

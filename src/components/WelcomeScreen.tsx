@@ -14,8 +14,8 @@ import { smoothScrollToY } from "@/lib/smoothScroll";
 // version holds the screen for exactly as long as it takes to scroll past it.
 //
 // The headline is a <p>, not a heading, on purpose. The hero below owns the
-// page's only <h1> ("Turning user research into products people actually
-// use"), and putting an <h2> above it would leave the document outline
+// page's only <h1> ("Turning research, creative craft and code into products
+// people actually use"), and putting an <h2> above it would leave the document outline
 // starting at the second level - the kind of thing an accessibility audit
 // flags immediately. Nothing here needs to be in the outline: it is an
 // opening statement, and every real section is still reachable below it.
@@ -23,8 +23,8 @@ export function WelcomeScreen() {
     const sectionRef = useRef<HTMLElement>(null);
 
     // Scrolls to the bottom edge of this screen rather than to "#home". On
-    // desktop those are the same place, but below 992px .sidebar-user (the
-    // profile card) is in normal flow and sits between this screen and the
+    // desktop those are the same place, but below 992px the profile card
+    // (components/ui/id-card-lanyard.tsx) is in normal flow and sits between this screen and the
     // hero - targeting "#home" would silently skip past the card on exactly
     // the breakpoint where it is real content rather than fixed chrome.
     const goDown = () => {

@@ -4,7 +4,8 @@ export const SITE_URL = "https://dev-vyas-portfolio.vercel.app";
 export const SITE_NAME = "Dev Vyas";
 
 /**
- * Builds a complete metadata block for a sub-page (case study or blog post).
+ * Builds a complete metadata block for a sub-page (case studies, the award
+ * letter and the game).
  *
  * This exists because of a real, silent failure that only shows up when a
  * link is actually shared. Next.js does NOT deep-merge `openGraph` across

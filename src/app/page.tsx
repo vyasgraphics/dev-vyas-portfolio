@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 const SITE_URL = "https://dev-vyas-portfolio.vercel.app";
 
-// Structured data for the homepage. Every case study and blog post already
+// Structured data for the homepage. Every case study already
 // carried JSON-LD; the homepage carried none, which is the wrong way round
 // for a personal site - this is the page that should tell a search engine
 // who the person actually IS, so a search for "Dev Vyas" can resolve to a

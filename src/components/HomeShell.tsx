@@ -69,7 +69,7 @@ export function HomeShell() {
                 this was a real, confirmed bug once, not a theoretical
                 one. */}
             {/* zIndex 200, not 100. This wrapper and the #wrapper one below
-                (HeaderClock + UserSidebar) both sat at 100, so they tied -
+                (HeaderClock + the profile card) both sat at 100, so they tied -
                 and on a tie the later DOM node paints on top. That put the
                 profile card over the open mobile menu: measured at 375px,
                 elementFromPoint at the dropdown's own centre returned the
