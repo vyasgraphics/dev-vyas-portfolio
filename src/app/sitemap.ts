@@ -31,7 +31,7 @@ const LAST_MODIFIED: Record<string, string> = {
   // matched to the final results.
   "/work/dissertation": "2026-11-25",
   "/work/move-app": "2026-11-25",
-  "/work/vyas-graphics": "2026-11-25",
+  "/work/vyas-graphics": "2026-12-01",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

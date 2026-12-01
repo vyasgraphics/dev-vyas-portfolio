@@ -12390,3 +12390,294 @@ html, body {
     transition: none;
   }
 }
+
+/* ══════════════════════════════════════════════════════════
+   FLIPBOOK SHELF (BookShelf3D.tsx) - work/vyas-graphics
+   Four editions as 3D books. The script positions .vg-shelf-slot and turns
+   .vg-shelf-book and .vg-shelf-hinge; everything here is the shape of a
+   book. CSS only, no SCSS twin.
+   ══════════════════════════════════════════════════════════ */
+.vg-shelf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.vg-shelf-stage {
+  position: relative;
+  width: 100%;
+  height: 460px;            /* the script sets the real height on mount */
+  overflow: hidden;
+  perspective: 2200px;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+  border-radius: 16px;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.vg-shelf-stage.is-dragging {
+  cursor: grabbing;
+}
+.vg-shelf-stage:focus-visible {
+  outline: 2px solid #00DE51;
+  outline-offset: 4px;
+}
+/* The shelf the books stand on. */
+.vg-shelf-stage::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: 15px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0, 222, 81, 0.4), transparent);
+  pointer-events: none;
+}
+.vg-shelf-track {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform-style: preserve-3d;
+  opacity: 0;
+}
+.vg-shelf-stage.is-ready .vg-shelf-track {
+  opacity: 1;
+}
+.vg-shelf-slot {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 0;
+  transform-style: preserve-3d;
+  cursor: pointer;
+}
+.vg-shelf-book {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+.vg-shelf-face {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+/* The front cover and its inner side swing together. Not a .vg-shelf-face:
+   overflow:hidden here would flatten the two into one plane. */
+.vg-shelf-hinge {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+.vg-shelf-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.vg-shelf-front {
+  border-radius: 2px 7px 7px 2px;
+}
+/* Binding crease and a lit page edge, as on the old flip cards. */
+.vg-shelf-front::after,
+.vg-shelf-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.35), rgba(255, 255, 255, 0.14) 4%, transparent 12%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+.vg-shelf-inside {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 20px;
+  text-align: center;
+  transform: rotateY(180deg) translateZ(1px);
+  /* Dark endpaper with the edition's colour along the head, shaded into the
+     binding on the right. */
+  background: linear-gradient(270deg, #0c0c0c, #181818 18%);
+  border-top: 4px solid;
+  border-radius: 7px 2px 2px 7px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+.vg-shelf-edition {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.56);
+}
+.vg-shelf-edition-name {
+  font-family: "Apfel Grotezk";
+  font-size: 22px;
+  line-height: 1.3;
+  color: #fff;
+}
+.vg-shelf-rule {
+  width: 28px;
+  height: 2px;
+  margin-top: 6px;
+  background: #00DE51;
+}
+/* The narrow shelf shows only a sliver of the open cover, too thin to read. */
+.vg-shelf-stage.is-narrow .vg-shelf-inside > * {
+  visibility: hidden;
+}
+.vg-shelf-page {
+  top: 2px;
+  left: 2px;
+  width: calc(100% - 4px);
+  height: calc(100% - 4px);
+  background: #f4f4f4;
+  border-radius: 1px 4px 4px 1px;
+}
+.vg-shelf-spine {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: rotateY(-90deg);
+  box-shadow: inset 5px 0 10px rgba(255, 255, 255, 0.16), inset -5px 0 10px rgba(0, 0, 0, 0.3);
+}
+.vg-shelf-spine span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+/* The paper block seen from the side, top and foot. */
+.vg-shelf-edge {
+  background: repeating-linear-gradient(90deg, #ececec 0 2px, #cfcfcf 2px 3px);
+}
+.vg-shelf-edge-side {
+  transform: rotateY(90deg);
+}
+.vg-shelf-edge-top,
+.vg-shelf-edge-foot {
+  background: repeating-linear-gradient(180deg, #ececec 0 2px, #cfcfcf 2px 3px);
+}
+.vg-shelf-edge-top {
+  bottom: auto;
+  transform: rotateX(90deg);
+}
+.vg-shelf-edge-foot {
+  top: auto;
+  transform: rotateX(-90deg);
+  box-shadow: 0 0 18px 6px rgba(0, 0, 0, 0.45);
+}
+/* Books stepping back behind the open one are shaded face by face: a filter
+   or opacity on the whole book would flatten it. */
+.vg-shelf-slot .vg-shelf-front::before,
+.vg-shelf-slot .vg-shelf-spine::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #0a0a0a;
+  opacity: var(--vg-shelf-dim, 0);
+  pointer-events: none;
+}
+
+.vg-shelf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.vg-shelf .vg-shelf-chip,
+.vg-shelf .vg-shelf-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 7px 14px;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  cursor: pointer;
+}
+.vg-shelf .vg-shelf-chip:hover,
+.vg-shelf .vg-shelf-toggle:hover {
+  color: #fff;
+}
+.vg-shelf .vg-shelf-chip[aria-pressed="true"] {
+  color: #fff;
+  border-color: #00DE51;
+  background: rgba(0, 222, 81, 0.12);
+}
+.vg-shelf .vg-shelf-chip:focus-visible,
+.vg-shelf .vg-shelf-toggle:focus-visible {
+  outline: 2px solid #00DE51;
+  outline-offset: 3px;
+}
+.vg-shelf .vg-shelf-chip:active,
+.vg-shelf .vg-shelf-toggle:active {
+  transform: scale(0.96);
+}
+.vg-shelf-swatch {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.vg-shelf-info {
+  display: grid;
+  margin-top: 16px;
+  text-align: center;
+}
+.vg-shelf-entry {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+.vg-shelf-entry.is-active {
+  visibility: visible;
+}
+.vg-shelf .vg-shelf-note {
+  max-width: 420px;
+  margin: 4px auto 2px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.72);
+  text-wrap: balance;
+}
+.vg-shelf .vg-shelf-toggle {
+  margin-top: 12px;
+}
+/* Phones: a tidy two by two rather than three chips and a straggler. */
+@media (max-width: 575px) {
+  .vg-shelf-chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 260px);
+  }
+  .vg-shelf .vg-shelf-chip,
+  .vg-shelf .vg-shelf-toggle {
+    min-height: 40px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg-shelf .vg-shelf-chip,
+  .vg-shelf .vg-shelf-toggle {
+    transition: none;
+  }
+}

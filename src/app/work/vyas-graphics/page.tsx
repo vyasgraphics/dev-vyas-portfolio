@@ -13,7 +13,7 @@ import { PlayableStill } from "@/components/PlayableStill";
 import { GlassDeck } from "@/components/GlassDeck";
 import { SectionBox } from "@/components/SectionBox";
 import { NotificationStory } from "@/components/NotificationStory";
-import { FlipBookCard } from "@/components/FlipBookCard";
+import { BookShelf3D } from "@/components/BookShelf3D";
 import { InstagramButton } from "@/components/InstagramButton";
 import { StaggerReveal } from "@/components/StaggerReveal";
 import { BackToTop } from "@/components/BackToTop";
@@ -138,9 +138,11 @@ const GALLERY_IMAGES = [
   { src: "vyas-graphics-design-fundamentals-instagram-post.jpg", alt: "Vyas Graphics design fundamentals post", w: 900, h: 1199 },
 ];
 
-// Each flipbook now carries both faces, since the cards flip to show the
-// back cover. Ordered oldest to newest, which is the point of the section:
-// the same portfolio rebuilt year on year.
+// Each flipbook carries both faces: the front cover, and the back cover shown
+// when the book is opened. Ordered oldest to newest, which is the point of the
+// section: the same portfolio rebuilt year on year. Spine colours are taken
+// from each cover (the blue deepened so its white lettering stays readable),
+// and the books get thicker and taller as the editions go on.
 const FLIPBOOKS = [
   {
     cover: "dev-vyas-portfolio-flipbook-2022-cover.jpg",
@@ -149,14 +151,27 @@ const FLIPBOOKS = [
     backAlt: "Portfolio flipbook 2022, back cover with social links",
     caption: "Version 01 - dark gradient",
     href: "https://devvyas-portfolio-sep2022.netlify.app/mobile/index.html",
+    spineTitle: "Portfolio 2022",
+    year: "2022",
+    spine: "#8e316d",
+    ink: "#ffffff",
+    thickness: 30,
+    height: 322,
   },
   {
     cover: "dev-vyas-portfolio-flipbook-linkedin-cover.jpg",
     back: "dev-vyas-portfolio-flipbook-linkedin-back.jpg",
-    coverAlt: "Portfolio flipbook LinkedIn edition, yellow cover",
-    backAlt: "Portfolio flipbook LinkedIn edition, follow me page",
-    caption: "Version 02 - LinkedIn upload",
+    coverAlt: "Portfolio flipbook 2023, yellow cover",
+    backAlt: "Portfolio flipbook 2023, follow me page",
+    caption: "Version 02 - 2023 PDF",
+    note: "This 2023 PDF helped me learn how to make it interactive, which I implemented in the 2024 edition.",
     href: "https://dev-vyas-portfolio.netlify.app/mobile/index.html",
+    spineTitle: "Portfolio 2023",
+    year: "2023",
+    spine: "#f4d024",
+    ink: "#111111",
+    thickness: 38,
+    height: 334,
   },
   {
     cover: "dev-vyas-portfolio-flipbook-2024-cover.jpg",
@@ -165,6 +180,12 @@ const FLIPBOOKS = [
     backAlt: "Portfolio flipbook 2024, contact page",
     caption: "Version 03 - navigable TOC",
     href: "https://vyas-dev-portfolio-2024.netlify.app/mobile/index.html",
+    spineTitle: "Portfolio 2024",
+    year: "2024",
+    spine: "#3560c9",
+    ink: "#ffffff",
+    thickness: 46,
+    height: 346,
   },
   {
     cover: "dev-vyas-portfolio-flipbook-2026-cover.jpg",
@@ -173,6 +194,12 @@ const FLIPBOOKS = [
     backAlt: "Portfolio flipbook 2026, contact page",
     caption: "Version 04 - current, 2026",
     href: "https://dev-vyas-portfolio-2026.netlify.app/",
+    spineTitle: "Portfolio 2026",
+    year: "2026",
+    spine: "#555555",
+    ink: "#ffffff",
+    thickness: 54,
+    height: 358,
   },
 ];
 
@@ -594,22 +621,17 @@ export default function VyasGraphicsWorkPage() {
             <SectionHeading>Flipbooks</SectionHeading>
             <Body>
               Four years of the same portfolio flipbook, rebuilt each time - a small, honest record of how the
-              work kept moving. Tap or hover a cover to see its back, then flip through the live version.
+              work kept moving. Pick a book off the shelf, open it to see its back cover, then flip through
+              the live version.
             </Body>
 
-            <AutoGrid min="220px">
-              {FLIPBOOKS.map((fb) => (
-                <FlipBookCard
-                  key={fb.href}
-                  coverSrc={`${IMG}/${fb.cover}`}
-                  backSrc={`${IMG}/${fb.back}`}
-                  coverAlt={fb.coverAlt}
-                  backAlt={fb.backAlt}
-                  caption={fb.caption}
-                  href={fb.href}
-                />
-              ))}
-            </AutoGrid>
+            <BookShelf3D
+              books={FLIPBOOKS.map(({ cover, back, ...fb }) => ({
+                ...fb,
+                cover: `${IMG}/${cover}`,
+                back: `${IMG}/${back}`,
+              }))}
+            />
 
             <div style={{ marginTop: "40px", maxWidth: "900px" }}>
               <h3 style={{ fontSize: "17px", fontWeight: 700, marginBottom: "12px" }}>
@@ -620,7 +642,7 @@ export default function VyasGraphicsWorkPage() {
                 beats={[
                   {
                     title: "The comment",
-                    body: "A reader flagged that Version 02's table of contents wasn't clickable - a real usability issue, not a nitpick.",
+                    body: "A reader flagged that the 2023 edition's table of contents wasn't clickable - a real usability issue, not a nitpick.",
                   },
                   {
                     title: "The fix",
@@ -628,7 +650,7 @@ export default function VyasGraphicsWorkPage() {
                   },
                   {
                     title: "The outcome",
-                    body: "Version 03 shipped with a fully navigable, bookmarked TOC - a small case study in rapid, user-led iteration.",
+                    body: "The 2024 edition shipped with a fully navigable, bookmarked TOC - a small case study in rapid, user-led iteration.",
                   },
                 ]}
               />
@@ -654,7 +676,7 @@ export default function VyasGraphicsWorkPage() {
                   "One portfolio rebuilt across four editions, each fixing the last.",
                 ]],
                 ["Feedback Loop", [
-                  "One LinkedIn comment exposed a navigation flaw; Version 03 shipped with a fully navigable contents page.",
+                  "One LinkedIn comment exposed a navigation flaw; the 2024 edition shipped with a fully navigable contents page.",
                 ]],
               ].map(([title, items]) => (
                 <div key={title as string} style={{ paddingLeft: "22px", borderLeft: "2px solid rgba(0,222,81,0.45)" }}>
