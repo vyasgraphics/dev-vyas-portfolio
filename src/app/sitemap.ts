@@ -26,7 +26,8 @@ const LAST_MODIFIED: Record<string, string> = {
   // 25 Nov 2026: both CVs replaced with rewritten versions (Leeds, UK).
   // 26 Nov 2026: Selected Work rebuilt as a tilt stack, Tools rebuilt as
   // glass folders. Both CVs replaced with new exports.
-  "": "2026-11-26",
+  // 1 Dec 2026: the Departmental Prize row opens the letter page.
+  "": "2026-12-01",
   // 25 Nov 2026: text cut across all three case studies; dissertation
   // matched to the final results.
   "/work/dissertation": "2026-11-25",

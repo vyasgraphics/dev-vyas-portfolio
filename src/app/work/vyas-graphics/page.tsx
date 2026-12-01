@@ -21,7 +21,7 @@ import AutoRepeatMarquee from "@/components/AutoRepeatMarquee";
 
 export const metadata: Metadata = pageMetadata({
   title: "Vyas Graphics - Brand Identity & Sports Media",
-  description: "Self-directed brand and motion work spanning logo design, animated logo reveals, and a full sports media campaign for the ICC T20 World Cup 2026.",
+  description: "Brand identities, logo reveals, social and print design, ICC T20 World Cup 2026 sports media and portfolio flipbook editions by Dev Vyas.",
   path: "/work/vyas-graphics",
 });
 
@@ -57,7 +57,7 @@ const STRUCTURED_DATA = {
       "@id": PAGE_URL,
       name: "Vyas Graphics - Brand Identity & Sports Media",
       description:
-        "Self-directed brand and motion work spanning logo design, animated logo reveals, social media, print, and a full sports media campaign for the ICC T20 World Cup 2026 and IPL 2026.",
+        "Brand and motion work spanning logo design, animated logo reveals, social media, print, sports media campaigns for the ICC T20 World Cup 2026 and IPL 2026, and four portfolio flipbook editions.",
       url: PAGE_URL,
       image: `${IMG_URL}/icc-t20-world-cup-2026-india-champions-poster.jpg`,
       inLanguage: "en-GB",
@@ -85,6 +85,8 @@ const STRUCTURED_DATA = {
         "IPL 2026",
         "social media design",
         "motion graphics",
+        "portfolio flipbook design",
+        "interactive PDF portfolio",
       ],
     },
     ...[

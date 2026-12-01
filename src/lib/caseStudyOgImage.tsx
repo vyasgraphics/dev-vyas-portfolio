@@ -22,6 +22,21 @@ export function renderCaseStudyOgImage(slug: string) {
   const impact = work?.impact ?? "";
   const meta = work ? `${work.industry}  ·  ${work.year}` : "";
 
+  return renderOgCard({ label: "Case study", title, summary: impact, meta });
+}
+
+/** The same card for a page that is not a case study. */
+export function renderOgCard({
+  label,
+  title,
+  summary,
+  meta,
+}: {
+  label: string;
+  title: string;
+  summary: string;
+  meta: string;
+}) {
   return new ImageResponse(
     (
       <div
@@ -70,7 +85,7 @@ export function renderCaseStudyOgImage(slug: string) {
               marginBottom: "22px",
             }}
           >
-            Case study
+            {label}
           </div>
           <div
             style={{
@@ -95,7 +110,7 @@ export function renderCaseStudyOgImage(slug: string) {
               lineHeight: 1.45,
             }}
           >
-            {impact}
+            {summary}
           </div>
         </div>
 

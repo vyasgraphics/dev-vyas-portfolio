@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/pageMetadata";
 import { PrizeLetterOpening } from "@/components/PrizeLetterOpening";
 
 const LETTER = "/assets/images/awards/departmental-prize-2025-26.jpg";
@@ -8,9 +9,15 @@ const ALT =
   "Letter dated 11 November 2026 from Dr Steven Wright, Chair of the Board of Examiners, University of York Department of Computer Science, awarding Dev Vyas a Departmental Prize for 2025/26. Contact details, signature and prize amount are covered.";
 
 export const metadata: Metadata = {
-  title: "Departmental Prize Letter",
-  description: "The University of York letter awarding Dev Vyas the Departmental Prize for 2025/26.",
-  alternates: { canonical: "/awards/departmental-prize" },
+  // pageMetadata gives a shared link its own title and card; without it the
+  // preview showed the homepage's.
+  ...pageMetadata({
+    title: "Departmental Prize Letter",
+    description:
+      "University of York letter awarding Dev Vyas the 2025/26 Departmental Prize as highest performing MSc Human-Centred Interactive Technologies student.",
+    path: "/awards/departmental-prize",
+    type: "website",
+  }),
   // A personal letter: reachable from the portfolio, kept out of search results.
   robots: { index: false, follow: true },
 };
