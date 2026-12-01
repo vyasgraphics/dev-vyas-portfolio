@@ -5,7 +5,7 @@ import { BodyBackground } from "./BodyBackground";
 import { MobileMenu } from "./MobileMenu";
 import { DesktopSidebar } from "./DesktopSidebar";
 import { HeaderClock } from "./HeaderClock";
-import { UserSidebar } from "./UserSidebar";
+import { IDCardLanyard } from "./ui/id-card-lanyard";
 import { Preloader } from "./Preloader";
 import { WelcomeScreen } from "./WelcomeScreen";
 import { Intro } from "./sections/Intro";
@@ -91,7 +91,7 @@ export function HomeShell() {
                 <WelcomeScreen />
                 <div className="vg-chrome" style={{ position: "relative", zIndex: 100 }}>
                     <HeaderClock variant="v1" />
-                    <UserSidebar variant="v1" />
+                    <IDCardLanyard />
                 </div>
                 <div className="main-content">
                     <div className="container">

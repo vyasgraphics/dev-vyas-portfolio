@@ -21,7 +21,9 @@ export function useHeadlineRotate() {
 
     const animateWidth = (el: HTMLElement, target: number, duration: number, done?: () => void) => {
       const start = performance.now();
-      const from = el.getBoundingClientRect().width;
+      // offsetWidth, not getBoundingClientRect: the greeting sits on a card
+      // that flips and swings, and transformed widths measure wrong.
+      const from = el.offsetWidth;
       const step = (t: number) => {
         if (cancelled) return;
         const p = Math.min(1, (t - start) / duration);
@@ -71,7 +73,7 @@ export function useHeadlineRotate() {
       if (headline.classList.contains("clip")) {
         const wrapper = word.closest<HTMLElement>(".cd-words-wrapper");
         if (!wrapper) return;
-        const newWidth = word.getBoundingClientRect().width + 10;
+        const newWidth = word.offsetWidth + 10;
         animateWidth(wrapper, newWidth, revealDuration, () => {
           if (cancelled) return;
           timers.push(setTimeout(() => hideWord(word), revealAnimationDelay));
@@ -83,7 +85,7 @@ export function useHeadlineRotate() {
       if (headline.classList.contains("clip")) {
         const wrapper = headline.querySelector<HTMLElement>(".cd-words-wrapper");
         if (wrapper) {
-          const newWidth = wrapper.getBoundingClientRect().width + 10;
+          const newWidth = wrapper.offsetWidth + 10;
           wrappers.push({ el: wrapper, initialWidth: wrapper.style.width });
           wrapper.style.width = newWidth + "px";
         }
