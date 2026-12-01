@@ -20,7 +20,8 @@
     "react-fast-marquee": "^1.6.5",
     "resend": "^6.18.1",
     "sass": "^1.100.0",
-    "swiper": "^12.1.4"
+    "swiper": "^12.1.4",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@types/node": "^20",

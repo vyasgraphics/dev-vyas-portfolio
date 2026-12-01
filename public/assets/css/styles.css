@@ -12646,3 +12646,23 @@ html, body {
     transition: none;
   }
 }
+
+/* Prize letter page (PrizeLetterOpening.tsx): the plain letter shown if the
+   animated scene cannot start. CSS only, no SCSS twin. */
+.vg-letter-plain {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 16px 40px;
+}
+.vg-letter-plain img {
+  width: min(100%, 720px);
+  height: auto;
+  border-radius: 4px;
+}
+.vg-letter-plain a {
+  color: #00DE51;
+  font-size: 14px;
+  font-weight: 600;
+}
