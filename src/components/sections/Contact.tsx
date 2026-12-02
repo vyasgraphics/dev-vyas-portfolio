@@ -164,6 +164,9 @@ export function Contact() {
       <p className="s-desc text-black-56 scrolling-effect effectTop" style={{ maxWidth: "600px", marginTop: "1rem", marginBottom: "0.5rem" }}>
         I research the problem, design the solution and know enough of the build for the handover to hold. If you need a product, UX/UI and graphic designer who can take a project from research to release, let&apos;s talk.
       </p>
+      <p className="s-desc text-black-56 scrolling-effect effectTop" style={{ maxWidth: "600px", marginBottom: "0.5rem" }}>
+        Based in Leeds, UK, with full-time work authorisation under the Graduate visa route. No immediate employer sponsorship required.
+      </p>
 
       {submitted ? (
         <div style={{
