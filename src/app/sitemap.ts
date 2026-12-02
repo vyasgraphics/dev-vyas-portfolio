@@ -28,7 +28,8 @@ const LAST_MODIFIED: Record<string, string> = {
   // glass folders. Both CVs replaced with new exports.
   // 1 Dec 2026: the Departmental Prize row opens the letter page, and an
   // accessibility pass across every page.
-  "": "2026-12-01",
+  // 2 Dec 2026: academic CV added.
+  "": "2026-12-02",
   // 25 Nov 2026: text cut across all three case studies; dissertation
   // matched to the final results.
   "/work/dissertation": "2026-12-01",

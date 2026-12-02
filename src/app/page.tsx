@@ -71,7 +71,7 @@ const STRUCTURED_DATA = {
           recognizedBy: { "@type": "CollegeOrUniversity", name: "Gujarat Technological University" },
         },
       ],
-      // The two CVs as documents about this person, so a search engine that
+      // The CVs as documents about this person, so a search engine that
       // indexes the PDFs can tie them back to the same entity. Names match
       // the Title field written into each PDF's own metadata (content is
       // Dev's export, unchanged; only title, author and language added).
@@ -91,6 +91,14 @@ const STRUCTURED_DATA = {
           encodingFormat: "application/pdf",
           inLanguage: "en-GB",
           dateModified: "2026-12-01",
+        },
+        {
+          "@type": "DigitalDocument",
+          name: "Dev Vyas CV - Academic",
+          url: `${SITE_URL}/assets/Dev_Vyas_CV_Academic.pdf`,
+          encodingFormat: "application/pdf",
+          inLanguage: "en-GB",
+          dateModified: "2026-12-02",
         },
       ],
       alumniOf: [
@@ -135,7 +143,7 @@ const STRUCTURED_DATA = {
       url: SITE_URL,
       name: "Dev Vyas | Product & UX/UI Designer",
       inLanguage: "en-GB",
-      dateModified: "2026-12-01",
+      dateModified: "2026-12-02",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": `${SITE_URL}/#person` },
     },

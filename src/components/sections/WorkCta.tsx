@@ -260,20 +260,23 @@ export function WorkCta() {
                                 .sidebar-user .action-group, so the layout is set
                                 in the vg-cta-actions rule rather than widening
                                 that selector for one extra use. */}
-                            {profile.cvs.map((cv) => (
-                                <a
-                                    key={cv.href}
-                                    href={cv.href}
-                                    title={cv.title}
-                                    type="application/pdf"
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="action-down"
-                                >
-                                    <i className="icon icon-download" />
-                                    <span className="text-body-3">{cv.label}</span>
-                                </a>
-                            ))}
+                            {/* own row, so no CV link is stranded beside the button */}
+                            <div style={{ display: "flex", flexWrap: "wrap", flexBasis: "100%", columnGap: 18, rowGap: 12 }}>
+                                {profile.cvs.map((cv) => (
+                                    <a
+                                        key={cv.href}
+                                        href={cv.href}
+                                        title={cv.title}
+                                        type="application/pdf"
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="action-down"
+                                    >
+                                        <i className="icon icon-download" />
+                                        <span className="text-body-3">{cv.short}</span>
+                                    </a>
+                                ))}
+                            </div>
                         </div>
                     </div>
                 </div>

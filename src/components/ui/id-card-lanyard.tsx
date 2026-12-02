@@ -111,7 +111,10 @@ const CSS = `
   mix-blend-mode:overlay; opacity:0; transition:opacity .3s ease;
 }
 .idcl-card.idcl-hovering .idcl-face::after{ opacity:1; }
-.idcl-back{ transform:rotateY(180deg); }
+.idcl-back{ transform:rotateY(180deg); opacity:0; }
+/* iOS Safari ignores backface-visibility on children with their own layer
+   (the availability pill, the tick), so they showed through, mirrored.
+   render() also fades out whichever face is turned away. */
 
 .idcl-holo{
   position:absolute; top:18px; bottom:18px; right:6px; width:5px; border-radius:5px;
@@ -534,6 +537,9 @@ export function IDCardLanyard() {
             );
         }
 
+        const front = flipper.querySelector<HTMLElement>(".idcl-front");
+        const back = flipper.querySelector<HTMLElement>(".idcl-back");
+
         function render() {
             drawRope();
             drawClip();
@@ -542,6 +548,10 @@ export function IDCardLanyard() {
             card!.style.top = last.y + "px";
             card!.style.transform = `rotate(${angle}rad)`;
             flipper!.style.transform = `rotateY(${flipCurrent + tilt.y}deg) rotateX(${tilt.x}deg)`;
+            // swap faces as the card passes edge-on
+            const showBack = Math.cos(((flipCurrent + tilt.y) * Math.PI) / 180) < 0;
+            if (front) front.style.opacity = showBack ? "0" : "1";
+            if (back) back.style.opacity = showBack ? "1" : "0";
         }
 
         // The loop sleeps once everything has settled, so an untouched card
@@ -765,7 +775,7 @@ export function IDCardLanyard() {
                                 {profile.cvs.map((cv) => (
                                     <a key={cv.href} href={cv.href} title={cv.title} type="application/pdf" target="_blank" rel="noopener noreferrer" className="action-down" draggable={false}>
                                         <i className="icon icon-download" />
-                                        <span>{cv.label}</span>
+                                        <span>{cv.short}</span>
                                     </a>
                                 ))}
                             </div>

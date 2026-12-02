@@ -17,10 +17,12 @@ export const profile = {
   rotatingNames: ["Dev Vyas", "a Product Designer", "a UX/UI Designer", "a Graphic Designer"],
   location: "Leeds, UK",
   availability: "Available now",
-  // Two role-specific CVs, replacing the old combined Dev_Vyas_CV.pdf.
+  // Role-specific CVs. `short` is for the lanyard card and the work CTA, where the
+  // three share one narrow row.
   cvs: [
-    { label: "Product Designer CV", title: "Product Designer / UX/UI Designer CV", href: "/assets/Dev_Vyas_CV_Product_Designer.pdf" },
-    { label: "Graphic Designer CV", title: "Visual / Graphic Designer CV", href: "/assets/Dev_Vyas_CV_Graphic_Designer.pdf" },
+    { label: "Product Designer CV", short: "Product CV", title: "Product Designer / UX/UI Designer CV", href: "/assets/Dev_Vyas_CV_Product_Designer.pdf" },
+    { label: "Graphic Designer CV", short: "Graphic CV", title: "Visual / Graphic Designer CV", href: "/assets/Dev_Vyas_CV_Graphic_Designer.pdf" },
+    { label: "Academic CV", short: "Academic CV", title: "Academic CV - HCI and quantitative research", href: "/assets/Dev_Vyas_CV_Academic.pdf" },
   ],
   socials: [
     { icon: "icon-linkin", href: "https://www.linkedin.com/in/dev-vyas6/", label: "LinkedIn" },
