@@ -13368,3 +13368,184 @@ html[data-motion="paused"] :is(.avaiable-dot .dot, .cd-words-wrapper)::after {
   outline: 3px solid #fff;
   outline-offset: 3px;
 }
+
+/* ══════════════════════════════════════════════════════════
+   MSc research list (.vg-msc-*) - MscResearch.tsx
+   ══════════════════════════════════════════════════════════
+   The five coursework write-ups under the work stack. CSS-only with no SCSS
+   twin: new custom component, so nothing in the template SCSS can silently
+   revert it. Looks like the pillar cards (hairline border, faint fill, lit
+   top rim) so the two bands read as one family.
+
+   The title is the only link. Its ::after stretches over the whole card, so
+   the card is clickable but a screen reader hears one short link per study.
+   Focus is drawn on the card (via :has) because the link's own outline would
+   only wrap the title text. */
+.vg-msc-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+/* The template styles some lists' li elements by section; reset ours so a
+   stray rule can never add a divider or padding between cards. */
+.vg-msc-list > .vg-msc-item {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vg-msc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 24px 22px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.028);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition:
+    border-color 0.28s var(--ease-hover, ease),
+    background 0.28s var(--ease-hover, ease),
+    transform 0.28s var(--ease-hover, ease);
+}
+.vg-msc-card:has(.vg-msc-link:focus-visible) {
+  outline: 2px solid #00DE51;
+  outline-offset: 3px;
+}
+.vg-msc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.vg-msc-number {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.55);
+}
+.vg-msc-kind {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #00DE51;
+}
+.vg-msc-title {
+  margin: 0 0 10px;
+  font-size: clamp(20px, 0.9vw + 14px, 24px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+}
+.vg-msc-link,
+.vg-msc-link:hover,
+.vg-msc-link:focus-visible {
+  color: #fff;
+  text-decoration: none;
+}
+.vg-msc-link:focus-visible {
+  outline: none;
+}
+.vg-msc-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+}
+.vg-msc-summary {
+  margin: 0 0 20px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.72);
+}
+.vg-msc-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: auto;
+}
+.vg-msc-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px 18px;
+  flex: 1 1 auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.vg-msc-stats > li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.vg-msc-stats strong {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+.vg-msc-stats span {
+  font-size: 12px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.62);
+}
+.vg-msc-arrow {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #00DE51;
+  color: #0a0a0a;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@media (hover: hover) {
+  .vg-msc-card:hover {
+    border-color: rgba(0, 222, 81, 0.4);
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-3px);
+  }
+  .vg-msc-card:hover .vg-msc-arrow {
+    transform: translateX(4px);
+  }
+}
+.vg-msc-card:active {
+  transform: scale(0.992);
+}
+@media (max-width: 575px) {
+  .vg-msc-list { gap: 12px; margin-top: 1.75rem; }
+  .vg-msc-card { padding: 18px 17px 18px; }
+  .vg-msc-stats { gap: 6px 12px; }
+  .vg-msc-stats strong { font-size: 19px; }
+  .vg-msc-stats span { font-size: 11.5px; }
+}
+
+/* Text-only "Next study" card at the foot of each MSc write-up. Same look as
+   the case study card (.vg-next-project) with no cover image, because these
+   studies have no photography. */
+.vg-next-project--text {
+  grid-template-columns: minmax(0, 1fr);
+  padding: 28px 32px;
+}
+@media (max-width: 767px) {
+  .vg-next-project--text { padding: 22px 18px 24px; }
+}
+
+/* Inline links in running text on the MSc write-ups: green, underlined, so
+   they are not told apart by colour alone. */
+.vg-inline-link,
+.vg-inline-link:hover {
+  color: #00DE51;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

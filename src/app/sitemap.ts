@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { research } from "@/data/research";
 
 const baseUrl = "https://dev-vyas-portfolio.vercel.app";
 
@@ -30,7 +31,9 @@ const LAST_MODIFIED: Record<string, string> = {
   // accessibility pass across every page.
   // 2 Dec 2026: academic CV added, then all three CVs replaced with new
   // exports.
-  "": "2026-12-02",
+  // 10 Dec 2026: "More UX research from my MSc" section added under Selected
+  // Work, linking to five new write-ups under /research.
+  "": "2026-12-10",
   // 25 Nov 2026: text cut across all three case studies; dissertation
   // matched to the final results.
   "/work/dissertation": "2026-12-01",
@@ -38,13 +41,27 @@ const LAST_MODIFIED: Record<string, string> = {
   "/work/vyas-graphics": "2026-12-01",
 };
 
+// The MSc write-ups under /research/<slug>, all added on 10 Dec 2026. Listed
+// from src/data/research.ts so a new study is in the sitemap the moment it is
+// in the data. Slightly lower priority than the three flagship case studies.
+const RESEARCH_MODIFIED = "2026-12-10";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const routes = Object.keys(LAST_MODIFIED);
 
-  return routes.map((route) => ({
+  const pages: MetadataRoute.Sitemap = routes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified: LAST_MODIFIED[route],
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1 : 0.8,
   }));
+
+  const studies: MetadataRoute.Sitemap = research.map((study) => ({
+    url: `${baseUrl}/research/${study.slug}`,
+    lastModified: RESEARCH_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.7,
+  }));
+
+  return [...pages, ...studies];
 }

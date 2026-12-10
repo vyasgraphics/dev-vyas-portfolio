@@ -32,7 +32,7 @@ import { materializeProgress, type MaterializeState } from "@/lib/materialize";
 // dedicated, more elaborate load sequence (see useHeroLoadSequence.ts),
 // so this generic blur/contrast treatment would be redundant there and
 // risks visually competing with the more purpose-built entrance.
-const MATERIALIZE_SELECTOR = "#organisations, #about, #education, #tech, #contact";
+const MATERIALIZE_SELECTOR = "#organisations, #research, #about, #education, #tech, #contact";
 
 // Work gets the same materialize feel piece by piece rather than on #work as
 // a whole: #work is several screens tall (the tilt stack in WorkStack.tsx),
