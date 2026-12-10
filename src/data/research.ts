@@ -358,7 +358,7 @@ export const research: ResearchStudy[] = [
     summary:
       "How often do people slip at a self-checkout, and can an AI write a trustworthy risk report? A human factors analysis with a 7.6% error estimate and a critique of Gemini.",
     stats: [
-      { value: "7.6%", label: "Chance of error per item", text: "Roughly one slip in every thirteen items scanned, estimated with the HEART technique." },
+      { value: "7.6%", label: "Modelled chance of error per item", text: "A modelled estimate, not an observed error rate: roughly one slip in every thirteen items scanned, calculated with the HEART technique." },
       { value: "3", label: "Error types mapped", text: "Mis-ordered, repeated and skipped scans, each traced to what the shopper and the machine do next." },
       { value: "10", label: "AI-drafted risks reviewed", text: "Across safety, security and ethics, each judged for what the AI got right and what it missed." },
     ],

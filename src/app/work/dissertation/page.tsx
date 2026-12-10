@@ -99,7 +99,7 @@ const PROCESS_STAGES = [
 const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[]; visual?: React.ReactNode }[] = [
   {
     title: "Literature Review",
-    summary: "Found the gap: distraction resistance had only ever been tested in abstract lab tasks, never against a real interface.",
+    summary: "Found the gap: research on distraction resistance came mostly from abstract lab tasks, while research on cluttered interfaces rarely measured the trait.",
     bullets: [
       <>
         Working memory research (Vogel, McNab, Ye) showed the trait is
@@ -218,7 +218,7 @@ export default function DissertationWorkPage() {
           </p>
           <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.72)", lineHeight: 1.6, marginBottom: "24px" }}>
             A solo MSc dissertation testing whether the ability to filter out distraction predicts how people cope
-            with a cluttered, ad-heavy interface. It had never been tested against a real interface before.
+            with a cluttered, ad-heavy interface. The study explored a gap between laboratory research on distraction resistance and research on visually cluttered interfaces.
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", fontSize: "13px" }}>
             {/* .vg-chip, not inline styles: these tags are part of the
@@ -309,7 +309,7 @@ export default function DissertationWorkPage() {
               Two people use the same busy news site for the same task. One finds every article; the other is pulled
               off course by a sponsored box. Same page, same distractions, so the difference is in the person: their{" "}
               <strong style={{ color: "#fff" }}>distraction resistance</strong>. Psychology had studied the trait
-              and HCI had studied clutter, but never together.
+              and HCI had studied clutter, but the two had rarely been brought together.
             </p>
             <p style={{
               fontSize: "16px", lineHeight: 1.6, color: "rgba(255,255,255,0.55)",

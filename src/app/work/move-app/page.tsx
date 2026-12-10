@@ -165,7 +165,7 @@ const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[
   },
   {
     title: "Iteration",
-    summary: "Renamed, re-controlled and given explicit feedback, the feature went from avoided to understood.",
+    summary: "Renamed, re-controlled and given explicit feedback, the feature was redesigned to remove the ambiguity. The redesign has not yet been retested.",
     bullets: [
       <>
         &ldquo;Quiet Mode&rdquo; became <strong style={{ color: "#fff" }}>Crowd Filter</strong>, naming what it
@@ -209,7 +209,7 @@ export default function MoveAppWorkPage() {
             fontWeight: 600, marginBottom: "20px",
             paddingLeft: "16px", borderLeft: "3px solid #00DE51",
           }}>
-            The outcome: usability testing caught the one feature built to protect anxious users being read as a mute button, and it was renamed before it went any further.
+            The outcome: usability testing showed the one feature built to protect anxious users being read as a mute button. I redesigned it as a clearer Crowd Filter with explicit Social and Solo states. Further testing is needed to validate the revised interaction.
           </p>
           <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.72)", lineHeight: 1.6, marginBottom: "24px" }}>
             A concept exercise app for University of York students. The barrier was never a lack of options. It

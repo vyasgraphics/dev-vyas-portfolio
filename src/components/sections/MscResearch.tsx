@@ -3,7 +3,7 @@ import Link from "next/link";
 import { research } from "@/data/research";
 import { FrostedFolder, type FolderSheet } from "@/components/FrostedFolder";
 
-// "More UX research from my MSc": the five write-ups that sit behind the
+// "Further MSc research and analysis": the five write-ups that sit behind the
 // three flagship case studies, shown as a frosted folder under the work stack.
 //
 // Why a folder and not more cards in the tilt stack: the stack gives each
@@ -43,8 +43,8 @@ export function MscResearch() {
         More From My MSc
       </div>
       <h2 className="s-title letter-space--2 text-black-72 split-text effect-blur-fade">
-        More UX research <br />
-        from my MSc
+        Further MSc research <br />
+        and analysis
       </h2>
       <p className="s-desc text-black-56 scrolling-effect effectTop" style={{ marginBottom: "1rem", maxWidth: "640px" }}>
         The three projects above are the ones I would walk you through first. These five studies sit behind them, and

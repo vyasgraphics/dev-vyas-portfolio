@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 
 // Count-up for the Results band figures on the case study pages, matching
 // the hero counters on the homepage (see the ".counter" block in
@@ -33,12 +33,21 @@ export function CountUpStat({ value }: { value: string }) {
   const suffix = match ? match[2] : "";
   const decimals = match && match[1].includes(".") ? match[1].split(".")[1].length : 0;
 
-  // Start already-settled when there is nothing to animate (or when the
-  // user has asked for reduced motion, handled in the effect) so the real
-  // figure is never withheld from anyone.
-  const [display, setDisplay] = useState<string>(targetNum === null ? value : `0${suffix}`);
+  // Always start on the real figure, so the server-rendered HTML, search
+  // engines, and anyone whose JavaScript fails or is slow all see the true
+  // number rather than a 0. The layout effect below winds it back to zero
+  // before the first paint, only when the count-up will actually run.
+  const [display, setDisplay] = useState<string>(value);
   const [popped, setPopped] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
+
+  useLayoutEffect(() => {
+    if (targetNum === null) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Runs before the first paint, so there is no flash of the real figure.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setDisplay(`0${suffix}`);
+  }, [targetNum, suffix]);
 
   useEffect(() => {
     if (targetNum === null) return;

@@ -31,7 +31,7 @@ const LAST_MODIFIED: Record<string, string> = {
   // accessibility pass across every page.
   // 2 Dec 2026: academic CV added, then all three CVs replaced with new
   // exports.
-  // 10 Dec 2026: "More UX research from my MSc" section added under Selected
+  // 10 Dec 2026: "Further MSc research and analysis" section added under Selected
   // Work, linking to five new write-ups under /research.
   "": "2026-12-10",
   // 25 Nov 2026: text cut across all three case studies; dissertation
