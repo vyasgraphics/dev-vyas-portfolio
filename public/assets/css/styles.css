@@ -13370,164 +13370,198 @@ html[data-motion="paused"] :is(.avaiable-dot .dot, .cd-words-wrapper)::after {
 }
 
 /* ══════════════════════════════════════════════════════════
-   MSc research list (.vg-msc-*) - MscResearch.tsx
+   MSc research hover stack (.vg-hs-*) - MscResearch.tsx
    ══════════════════════════════════════════════════════════
-   The five coursework write-ups under the work stack. CSS-only with no SCSS
-   twin: new custom component, so nothing in the template SCSS can silently
-   revert it. Looks like the pillar cards (hairline border, faint fill, lit
-   top rim) so the two bands read as one family.
+   Overlapping tilted cards under the folder; hover or focus one and it lifts
+   while its neighbours slide apart. Ported from a Tailwind/JS component
+   (neither is used here) as CSS only, in the site's greens, so it renders
+   on the server and works with keyboard focus. CSS-only with no SCSS twin.
 
-   The title is the only link. Its ::after stretches over the whole card, so
-   the card is clickable but a screen reader hears one short link per study.
-   Focus is drawn on the card (via :has) because the link's own outline would
-   only wrap the title text. */
-.vg-msc-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 14px;
-  margin: 2rem 0 0;
+   Sizes come from the container (cqw), not the viewport, because the work
+   column is narrower than the screen. Under 640px, or on a device with no
+   hover, the fan becomes a plain grid of the same cards: the effect needs a
+   pointer. Neighbour selectors do the pushing: a card followed by the active
+   one moves left, a card after it moves right. The title link's ::after
+   stretches over the card, so a screen reader hears one link per study. */
+.vg-hs {
+  container-type: inline-size;
+  margin: 1.5rem 0 0;
+}
+.vg-hs-label {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.72);
+}
+.vg-hs-stack {
+  --cw: min(calc(100cqw / 3.5), 270px);
+  --ov: calc(var(--cw) * 0.45);
+  --push: calc(var(--cw) * 0.3);
+  --lift: 26px;
+  position: relative;
+  height: calc(var(--cw) * 1.6 + 70px);
+  margin: 0;
   padding: 0;
   list-style: none;
 }
-/* The template styles some lists' li elements by section; reset ours so a
-   stray rule can never add a divider or padding between cards. */
-.vg-msc-list > .vg-msc-item {
-  margin: 0;
-  padding: 0;
-  border: 0;
-}
-.vg-msc-card {
-  position: relative;
+.vg-hs-card {
+  --hs-fg: #fff;
+  --hs-go: #00DE51;
+  --hs-go-fg: #04170c;
+  --r0: 0deg;
+  --tx: 0px;
+  --ty: 0px;
+  --s: 1;
+  position: absolute;
+  top: 40px;
+  left: calc((100cqw - var(--cw) * 2.8) / 2 + var(--i) * var(--ov));
+  z-index: calc(var(--i) + 1);
   display: flex;
   flex-direction: column;
-  padding: 24px 24px 22px;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.028);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  transition:
-    border-color 0.28s var(--ease-hover, ease),
-    background 0.28s var(--ease-hover, ease),
-    transform 0.28s var(--ease-hover, ease);
+  justify-content: space-between;
+  gap: 10px;
+  width: var(--cw);
+  height: calc(var(--cw) * 1.6);
+  margin: 0;
+  padding: clamp(14px, calc(var(--cw) * 0.09), 22px);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--hs-bg), #101210);
+  color: var(--hs-fg);
+  transform: translate(var(--tx), var(--ty)) rotate(var(--r0)) scale(var(--s));
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s ease;
+  will-change: transform;
 }
-.vg-msc-card:has(.vg-msc-link:focus-visible) {
-  outline: 2px solid #00DE51;
+.vg-hs-card:nth-child(1) { --r0: -7deg; }
+.vg-hs-card:nth-child(2) { --r0: 4deg; }
+.vg-hs-card:nth-child(3) { --r0: -3deg; }
+.vg-hs-card:nth-child(4) { --r0: 5deg; }
+.vg-hs-card:nth-child(5) { --r0: -4deg; }
+.vg-hs-card--0 { --hs-bg: #161816; }
+.vg-hs-card--1 { --hs-bg: #1b1f1c; }
+.vg-hs-card--2 { --hs-bg: #141a16; }
+.vg-hs-card--3 { --hs-bg: #1a1a1a; }
+.vg-hs-card--4 { --hs-bg: #111712; }
+
+/* The active card straightens and lifts; cards before it slide left, after it right. */
+.vg-hs-card:is(:hover, :focus-within) {
+  --r0: 0deg;
+  --tx: 0px;
+  --ty: calc(var(--lift) * -1);
+  --s: 1.035;
+  z-index: 99;
+  transition-timing-function: cubic-bezier(0.22, 1.6, 0.32, 1);
+  box-shadow: 0 0 0 2px #00DE51, 0 18px 40px -14px rgba(0, 0, 0, 0.8);
+}
+.vg-hs-card:has(~ .vg-hs-card:is(:hover, :focus-within)) {
+  --tx: calc(var(--push) * -1);
+  --ty: -8px;
+}
+.vg-hs-card:is(:hover, :focus-within) ~ .vg-hs-card {
+  --tx: var(--push);
+  --ty: 8px;
+}
+.vg-hs-card:has(.vg-hs-link:focus-visible) {
+  outline: 3px solid #fff;
   outline-offset: 3px;
 }
-.vg-msc-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-.vg-msc-number {
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  color: rgba(255, 255, 255, 0.55);
-}
-.vg-msc-kind {
+
+.vg-hs-kind {
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 800;
   letter-spacing: 0.1em;
+  line-height: 1.3;
   text-transform: uppercase;
   color: #00DE51;
 }
-.vg-msc-title {
-  margin: 0 0 10px;
-  font-size: clamp(20px, 0.9vw + 14px, 24px);
+.vg-hs-title {
+  margin: 0;
+  font-size: clamp(15px, calc(var(--cw) * 0.085), 20px);
   font-weight: 700;
-  line-height: 1.25;
-  color: #fff;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: inherit;
 }
-.vg-msc-link,
-.vg-msc-link:hover,
-.vg-msc-link:focus-visible {
-  color: #fff;
+.vg-hs-link,
+.vg-hs-link:hover,
+.vg-hs-link:focus-visible {
+  color: inherit;
   text-decoration: none;
-}
-.vg-msc-link:focus-visible {
   outline: none;
 }
-.vg-msc-link::after {
+.vg-hs-link::after {
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 16px;
 }
-.vg-msc-summary {
-  margin: 0 0 20px;
-  font-size: 15px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.72);
-}
-.vg-msc-foot {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  margin-top: auto;
-}
-.vg-msc-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 6px 18px;
-  flex: 1 1 auto;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.vg-msc-stats > li {
+.vg-hs-stat {
   display: flex;
   flex-direction: column;
   gap: 2px;
   margin: 0;
-  padding: 0;
-  border: 0;
-}
-.vg-msc-stats strong {
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 1.1;
-  color: #fff;
-}
-.vg-msc-stats span {
   font-size: 12px;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.62);
+  line-height: 1.3;
+  color: rgba(255, 255, 255, 0.78);
 }
-.vg-msc-arrow {
+.vg-hs-stat b {
+  font-size: clamp(22px, calc(var(--cw) * 0.14), 34px);
+  font-weight: 700;
+  color: #00DE51;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.vg-hs-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid currentColor;
+  border-top-color: color-mix(in srgb, currentColor 22%, transparent);
+}
+.vg-hs-go {
   display: inline-flex;
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: #00DE51;
-  color: #0a0a0a;
-  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: var(--hs-go);
+  color: var(--hs-go-fg);
 }
-@media (hover: hover) {
-  .vg-msc-card:hover {
-    border-color: rgba(0, 222, 81, 0.4);
-    background: rgba(255, 255, 255, 0.05);
-    transform: translateY(-3px);
-  }
-  .vg-msc-card:hover .vg-msc-arrow {
-    transform: translateX(4px);
-  }
+.vg-hs-read {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
-.vg-msc-card:active {
-  transform: scale(0.992);
+.vg-hs-no {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.7;
 }
-@media (max-width: 575px) {
-  .vg-msc-list { gap: 12px; margin-top: 1.75rem; }
-  .vg-msc-card { padding: 18px 17px 18px; }
-  .vg-msc-stats { gap: 6px 12px; }
-  .vg-msc-stats strong { font-size: 19px; }
-  .vg-msc-stats span { font-size: 11.5px; }
+
+/* Narrow column, or no hover: a plain grid of the same cards. */
+@container (max-width: 639px) {
+  .vg-hs-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; height: auto; margin-top: 10px; }
+  .vg-hs-card { position: static; width: auto; height: auto; min-height: 250px; transform: none !important; box-shadow: none !important; }
+  .vg-hs-card:has(.vg-hs-link:focus-visible) { outline-color: #00DE51; }
+}
+@media (hover: none) {
+  .vg-hs-stack { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; height: auto; margin-top: 10px; }
+  .vg-hs-card { position: static; width: auto; height: auto; min-height: 250px; transform: none !important; box-shadow: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg-hs-card { transition: none; }
+  .vg-hs-card:is(:hover, :focus-within) { --ty: 0px; --s: 1; }
+  .vg-hs-card:has(~ .vg-hs-card:is(:hover, :focus-within)),
+  .vg-hs-card:is(:hover, :focus-within) ~ .vg-hs-card { --tx: 0px; --ty: 0px; }
 }
 
 /* Text-only "Next study" card at the foot of each MSc write-up. Same look as

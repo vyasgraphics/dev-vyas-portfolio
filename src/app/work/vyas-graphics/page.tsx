@@ -757,7 +757,7 @@ export default function VyasGraphicsWorkPage() {
             would hang over its neighbour's icon on hover. */}
         <ScrollReveal>
           <div style={{ display: "flex", justifyContent: "center", gap: "44px", padding: "8px 0", flexWrap: "wrap" }}>
-            <InstagramButton handle="@vyas.graphics" href="https://www.instagram.com/vyas.graphics/?hl=en" />
+            <InstagramButton handle="@vyas.graphics" href="https://www.instagram.com/vyas.graphics/" />
             <InstagramButton handle="@dev_vyas.graphics" href="https://www.instagram.com/dev_vyas.graphics/" />
           </div>
         </ScrollReveal>

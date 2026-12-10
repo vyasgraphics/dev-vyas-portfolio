@@ -79,7 +79,7 @@ export function UserSidebar({ variant = "v1" }: UserSidebarProps) {
                         </a>
                     </li>
                     <li>
-                        <a href="https://www.instagram.com/vyas.graphics/?hl=en" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <a href="https://www.instagram.com/vyas.graphics/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
                             {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img src="/assets/images/social/instagram.svg" width={20} height={20} alt="Instagram" />
                         </a>

@@ -40,7 +40,7 @@ export const awards: Award[] = [
     publisher: "Coursera",
     year: 2025,
     image: "/assets/images/section/award-1.jpg",
-    link: "https://www.coursera.org/account/accomplishments/professional-cert/TUYJBE5G2KB2?utm_source=link&utm_medium=certificate&utm_content=cert_image&utm_campaign=sharing_cta&utm_product=prof",
+    link: "https://www.coursera.org/account/accomplishments/professional-cert/TUYJBE5G2KB2",
   },
   {
     name: "Adobe Graphic Designer: Design that Demands Attention",

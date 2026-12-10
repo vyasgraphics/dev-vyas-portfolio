@@ -19,7 +19,7 @@ const PILLARS = ["Research", "Craft", "Code"];
 
 const SOCIALS = [
     { label: "LinkedIn", icon: "linkedin", href: "https://www.linkedin.com/in/dev-vyas6/" },
-    { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/vyas.graphics/?hl=en" },
+    { label: "Instagram", icon: "instagram", href: "https://www.instagram.com/vyas.graphics/" },
     { label: "Behance", icon: "behance", href: "https://www.behance.net/devvyas_graphics" },
     { label: "Email", icon: "gmail", href: `mailto:${profile.email}` },
 ];

@@ -26,6 +26,6 @@ export const profile = {
   ],
   socials: [
     { icon: "icon-linkin", href: "https://www.linkedin.com/in/dev-vyas6/", label: "LinkedIn" },
-    { icon: "icon-instagram", href: "https://www.instagram.com/vyas.graphics/?hl=en", label: "Instagram" },
+    { icon: "icon-instagram", href: "https://www.instagram.com/vyas.graphics/", label: "Instagram" },
   ],
 } as const;
