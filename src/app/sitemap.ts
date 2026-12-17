@@ -39,6 +39,7 @@ const LAST_MODIFIED: Record<string, string> = {
   "/work/dissertation": "2026-12-01",
   "/work/move-app": "2026-12-01",
   "/work/vyas-graphics": "2026-12-01",
+  "/work/claude-code-rebuild": "2026-12-17",
 };
 
 // The MSc write-ups under /research/<slug>, all added on 10 Dec 2026. Listed

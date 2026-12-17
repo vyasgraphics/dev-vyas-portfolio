@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { techCategories } from "@/data/tech";
 import { ToolFolder } from "@/components/ToolFolder";
 
@@ -49,6 +50,12 @@ export function Tech() {
                     />
                 ))}
             </div>
+
+            <p style={{ marginTop: "1.75rem" }}>
+                <Link href="/work/claude-code-rebuild" className="vg-inline-link">
+                    Case study: how I rebuilt this section with Claude Code
+                </Link>
+            </p>
         </div>
     );
 }
