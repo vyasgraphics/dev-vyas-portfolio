@@ -33,7 +33,8 @@ const LAST_MODIFIED: Record<string, string> = {
   // exports.
   // 10 Dec 2026: "Further MSc research and analysis" section added under Selected
   // Work, linking to five new write-ups under /research.
-  "": "2026-12-10",
+  // 22 Dec 2026: three verified Student Voices publications added to the homepage.
+  "": "2026-12-22",
   // 25 Nov 2026: text cut across all three case studies; dissertation
   // matched to the final results.
   "/work/dissertation": "2026-12-01",

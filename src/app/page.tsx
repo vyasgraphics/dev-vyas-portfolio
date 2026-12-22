@@ -72,25 +72,16 @@ const STRUCTURED_DATA = {
         },
       ],
       // The CVs as documents about this person, so a search engine that
-      // indexes the PDFs can tie them back to the same entity. Names match
-      // the Title field written into each PDF's own metadata (content is
-      // Dev's export, unchanged; only title, author and language added).
+      // indexes the PDFs can tie them back to the same entity. The main CV is
+      // published exactly as exported, so it carries no Title metadata.
       subjectOf: [
         {
           "@type": "DigitalDocument",
-          name: "Dev Vyas CV - Product and UX/UI Designer",
-          url: `${SITE_URL}/assets/Dev_Vyas_CV_Product_Designer.pdf`,
+          name: "Dev Vyas CV",
+          url: `${SITE_URL}/assets/Dev_Vyas_CV.pdf`,
           encodingFormat: "application/pdf",
           inLanguage: "en-GB",
-          dateModified: "2026-12-02",
-        },
-        {
-          "@type": "DigitalDocument",
-          name: "Dev Vyas CV - Visual and Graphic Designer",
-          url: `${SITE_URL}/assets/Dev_Vyas_CV_Graphic_Designer.pdf`,
-          encodingFormat: "application/pdf",
-          inLanguage: "en-GB",
-          dateModified: "2026-12-02",
+          dateModified: "2026-12-22",
         },
         {
           "@type": "DigitalDocument",
@@ -119,6 +110,7 @@ const STRUCTURED_DATA = {
         "brand identity design",
         "motion graphics",
         "front-end development",
+        "digital content design",
       ],
       sameAs: [
         "https://www.linkedin.com/in/dev-vyas6",
@@ -143,7 +135,7 @@ const STRUCTURED_DATA = {
       url: SITE_URL,
       name: "Dev Vyas | Product & UX/UI Designer",
       inLanguage: "en-GB",
-      dateModified: "2026-12-10",
+      dateModified: "2026-12-22",
       isPartOf: { "@id": `${SITE_URL}/#website` },
       mainEntity: { "@id": `${SITE_URL}/#person` },
     },

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import { BackLink } from "@/components/BackLink";
 import { SectionBox } from "@/components/SectionBox";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { pageMetadata } from "@/lib/pageMetadata";
 
 // A short case study on working with AI, linked from the Tools section.
@@ -43,49 +44,57 @@ export default function ClaudeCodeRebuildPage() {
           <p style={{ ...BODY, marginBottom: 0 }}>Portfolio website, November 2026</p>
         </header>
 
-        <SectionBox id="task" tag="The task">
-          <h2 style={H2}>A new home for my tools</h2>
-          <p style={BODY}>
-            I wanted the Tools section of my portfolio to feel more interactive and polished, in the site&rsquo;s green and
-            dark palette, and to work on every screen size.
-          </p>
-          <p style={{ ...BODY, marginBottom: 0 }}>
-            So I gave Claude Code a folder design as a reference and asked it to replace the old cards with folders.
-          </p>
-        </SectionBox>
+        <ScrollReveal>
+          <SectionBox id="task" tag="The task">
+            <h2 style={H2}>A new home for my tools</h2>
+            <p style={BODY}>
+              I wanted the Tools section of my portfolio to feel more interactive and polished, in the site&rsquo;s green and
+              dark palette, and to work on every screen size.
+            </p>
+            <p style={{ ...BODY, marginBottom: 0 }}>
+              So I gave Claude Code a folder design as a reference and asked it to replace the old cards with folders.
+            </p>
+          </SectionBox>
+        </ScrollReveal>
 
-        <SectionBox id="changes" tag="What changed">
-          <h2 style={H2}>Making the reference fit my site</h2>
-          <p style={BODY}>
-            The reference was a fixed-size component built with Tailwind. With Claude Code, it was rebuilt in plain CSS to
-            fit my site:
-          </p>
-          <ul style={{ ...BODY, paddingLeft: "20px", listStyle: "disc", marginBottom: 0 }}>
-            {CHANGES.map((c) => (
-              <li key={c} style={{ listStyle: "disc", marginBottom: "8px" }}>
-                {c}
-              </li>
-            ))}
-          </ul>
-        </SectionBox>
+        <ScrollReveal>
+          <SectionBox id="changes" tag="What changed">
+            <h2 style={H2}>Making the reference fit my site</h2>
+            <p style={BODY}>
+              The reference was a fixed-size component built with Tailwind. With Claude Code, it was rebuilt in plain CSS to
+              fit my site:
+            </p>
+            <ul style={{ ...BODY, paddingLeft: "20px", listStyle: "disc", marginBottom: 0 }}>
+              {CHANGES.map((c) => (
+                <li key={c} style={{ listStyle: "disc", marginBottom: "8px" }}>
+                  {c}
+                </li>
+              ))}
+            </ul>
+          </SectionBox>
+        </ScrollReveal>
 
-        <SectionBox id="details" tag="Two details">
-          <h2 style={H2}>Decisions that shaped the build</h2>
-          <p style={BODY}>
-            <strong>Tap is decided by the input, not the screen.</strong> Touchscreen laptops and iPads with a trackpad
-            report that they can hover, so a finger tap would otherwise have done nothing on them. The folder now looks at
-            the kind of pointer that made the tap.
-          </p>
-          <p style={{ ...BODY, marginBottom: 0 }}>
-            <strong>Phones get a lighter blur.</strong> Seven blurs is a lot for a mid-range phone while scrolling, so
-            phones use 12px instead of 18px.
-          </p>
-        </SectionBox>
+        <ScrollReveal>
+          <SectionBox id="details" tag="Two details">
+            <h2 style={H2}>Decisions that shaped the build</h2>
+            <p style={BODY}>
+              <strong>Tap is decided by the input, not the screen.</strong> Touchscreen laptops and iPads with a trackpad
+              report that they can hover, so a finger tap would otherwise have done nothing on them. The folder now looks at
+              the kind of pointer that made the tap.
+            </p>
+            <p style={{ ...BODY, marginBottom: 0 }}>
+              <strong>Phones get a lighter blur.</strong> Seven blurs is a lot for a mid-range phone while scrolling, so
+              phones use 12px instead of 18px.
+            </p>
+          </SectionBox>
+        </ScrollReveal>
 
-        <SectionBox id="point" tag="The point">
-          <h2 style={H2}>Motion is extra, not essential</h2>
-          <p style={{ ...BODY, marginBottom: 0 }}>The animation is decoration. The information works without it.</p>
-        </SectionBox>
+        <ScrollReveal>
+          <SectionBox id="point" tag="The point">
+            <h2 style={H2}>Motion is extra, not essential</h2>
+            <p style={{ ...BODY, marginBottom: 0 }}>The animation is decoration. The information works without it.</p>
+          </SectionBox>
+        </ScrollReveal>
 
         <div style={{ textAlign: "center" }}>
           <BackLink href="/#tech" label="← Back to tools" />

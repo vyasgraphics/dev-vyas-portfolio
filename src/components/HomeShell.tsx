@@ -15,6 +15,7 @@ import { About } from "./sections/About";
 import { Education } from "./sections/Education";
 import { WorkStack } from "./sections/WorkStack";
 import { MscResearch } from "./sections/MscResearch";
+import { Publications } from "./sections/Publications";
 import { WorkCta } from "./sections/WorkCta";
 // import { Skills } from "./sections/Skills"; // "How I Work" - commented out per Dev's request
 import { Tech } from "./sections/Tech";
@@ -113,6 +114,7 @@ export function HomeShell() {
                                         flagship projects, kept out of the tilt
                                         stack so that stays three cards long. */}
                                     <MscResearch />
+                                    <Publications />
                                     {/* Conversion point right after the strongest evidence,
                                         rather than only at 83% page depth. */}
                                     <WorkCta />

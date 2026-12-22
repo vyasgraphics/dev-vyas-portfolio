@@ -184,7 +184,7 @@ const CSS = `
 .idcl-socials a:hover{ border-color:#00DE51; transform:translateY(-2px); }
 .idcl-socials img{ width:16px; height:16px; }
 
-.idcl-cvs{ display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:8px; flex-shrink:0; }
+.idcl-cvs{ display:flex; flex-wrap:wrap; justify-content:center; column-gap:28px; flex-shrink:0; }
 .idcl-cvs a{ display:flex; align-items:center; gap:6px; padding:5px 0; font-size:12px; white-space:nowrap; color:rgba(255,255,255,.72); }
 .idcl-cvs a:hover{ color:#00DE51; }
 
@@ -243,7 +243,7 @@ const CSS = `
   .idcl-actions .tf-btn-action .ic-wrap{ display:none; }
   .idcl-socials{ gap:4px; }
   .idcl-socials a{ width:29px; height:29px; }
-  .idcl-cvs{ column-gap:4px; }
+  .idcl-cvs{ column-gap:20px; }
   .idcl-cvs a{ gap:4px; font-size:10.5px; }
 }
 @media (min-width: 992px) and (max-height: 760px){

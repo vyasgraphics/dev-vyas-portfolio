@@ -13388,3 +13388,53 @@ html[data-motion="paused"] :is(.avaiable-dot .dot, .cd-words-wrapper)::after {
   text-decoration: underline;
   text-underline-offset: 3px;
 }
+
+/* Published writing: three summary cards. Stacked by default, three across
+   only where the content column is wide enough (as for the pillar band).
+   CSS only, no SCSS twin. */
+.vg-pub-intro { margin-bottom: 1rem; max-width: 640px; }
+.vg-pub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+@media (min-width: 768px) and (max-width: 991px), (min-width: 1200px) {
+  .vg-pub-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.vg-pub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+.vg-pub-card:hover,
+.vg-pub-card:focus-visible {
+  border-color: rgba(0, 222, 81, 0.55);
+  background: rgba(0, 222, 81, 0.05);
+}
+@media (hover: hover) {
+  .vg-pub-card:hover { transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vg-pub-card { transition: none; }
+  .vg-pub-card:hover { transform: none; }
+}
+.vg-pub-date { font-size: 12px; letter-spacing: 0.04em; color: rgba(255, 255, 255, 0.6); }
+.vg-pub-title { font-size: 17px; line-height: 1.35; color: rgba(255, 255, 255, 0.88); }
+.vg-pub-summary { font-size: 14px; line-height: 1.55; color: rgba(255, 255, 255, 0.62); }
+.vg-pub-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #00DE51;
+}
+.vg-pub-more .icon { font-size: 11px; }

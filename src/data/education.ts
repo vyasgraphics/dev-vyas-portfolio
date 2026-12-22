@@ -13,7 +13,7 @@ export const educationItems: TimelineItem[] = [
     role: "Student Content Creator",
     org: "University of York · Contract, on-site",
     type: "work",
-    description: "Rewrote university content around what readers needed, with accessibility and plain language built in, and refined each page with the stakeholders who commissioned it.",
+    description: "Authored 3 published Student Voices articles on student support, international MSc study and preparing for university. Structured student-facing content around audience needs using plain language, accessibility and stakeholder feedback.",
     icon: { light: "/assets/images/item/edu-2.svg", dark: "/assets/images/item/edu-2_dark.svg", width: 29, height: 32 },
   },
   {
