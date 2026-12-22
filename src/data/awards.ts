@@ -63,7 +63,7 @@ export const awards: Award[] = [
   {
     name: "Specialisation in Animation & Multimedia",
     publisher: "Frameboxx Animation & Visual Effects",
-    year: 2020,
+    year: 2023,
     image: "/assets/images/section/award-3.jpg",
     // No public verification page for this one, so the row links straight
     // to the certificate image itself (opens in a new tab, same as the
