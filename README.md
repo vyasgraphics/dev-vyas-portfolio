@@ -1,94 +1,106 @@
-# Dev Vyas - Portfolio
+# Dev Vyas | Design Portfolio
 
-Personal portfolio for **Dev Vyas**, a Product & UX/UI Designer based in Leeds, UK.
+My personal portfolio bringing together **product design, UX/UI, human-centred research and interactive front-end development**.
 
-**Live: [dev-vyas-portfolio.vercel.app](https://dev-vyas-portfolio.vercel.app)**
+I'm a Product & UX/UI Designer based in Leeds, UK, with an MSc in Human-Centred Interactive Technologies (Distinction and Departmental Prize) from the University of York.
 
-The site is built around three strands, in the order a project actually runs:
-research decides what to build, craft decides whether anyone wants to use it,
-and code decides whether it ships.
+**[View the live portfolio](https://dev-vyas-portfolio.vercel.app)**
 
----
+The site presents the connection between research, visual craft and implementation: understanding a problem, translating evidence into a design, and making the result tangible on the web.
 
-## Built with
+## Selected work
 
-| | |
-|---|---|
+| Project | Focus |
+| --- | --- |
+| [Move – University Exercise App](https://dev-vyas-portfolio.vercel.app/work/move-app) | Team MSc project: questionnaire research, interactive prototyping, moderated usability testing and evidence-led iteration. The case study distinguishes my individual contributions from the team's work. |
+| [Distraction Resistance & Complex User Interfaces](https://dev-vyas-portfolio.vercel.app/work/dissertation) | MSc dissertation exploring visual working memory, distraction resistance and the design of complex interfaces. |
+| [Vyas Graphics](https://dev-vyas-portfolio.vercel.app/work/vyas-graphics) | Self-directed visual identity, graphic design and motion work. |
+| [Portfolio implementation: Claude Code rebuild](https://dev-vyas-portfolio.vercel.app/work/claude-code-rebuild) | A transparent look at the AI-assisted implementation of interactive portfolio components. |
+
+### Research and experiments
+
+Five MSc coursework summaries, covering completed studies and proposed research designs:
+
+- [Wayfinding and micro-animations in dashboards](https://dev-vyas-portfolio.vercel.app/research/wayfinding-micro-animations-dashboards)
+- [Super Mario World playtesting](https://dev-vyas-portfolio.vercel.app/research/super-mario-world-playtesting)
+- [Self-checkout, human error and AI risk](https://dev-vyas-portfolio.vercel.app/research/self-checkout-human-error-ai-risk)
+- [Family location-sharing: qualitative study design](https://dev-vyas-portfolio.vercel.app/research/family-location-sharing-qualitative-study)
+- [Renewable electricity and CO₂ emissions analysis](https://dev-vyas-portfolio.vercel.app/research/renewable-electricity-co2-analysis)
+
+[Design review](https://dev-vyas-portfolio.vercel.app/play) is a five-level interactive canvas game about spotting usability problems. Other experiments include a WebGL terrain, an interactive lanyard, stacking work cards, tool folders, a flipbook, before/after sliders and interactive wireframes. Several components originated as reference designs and were rebuilt in the portfolio's own visual style.
+
+## Technology
+
+| Area | Tools |
+| --- | --- |
 | Framework | Next.js (App Router), React 19, TypeScript |
-| Styling | Custom CSS + SCSS, Bootstrap 5 grid |
-| Motion | GSAP with ScrollTrigger, Lenis smooth scroll |
-| Graphics | WebGL/GLSL terrain, 2D canvas, three.js on the award letter page |
+| Styling | Custom CSS, SCSS and Bootstrap 5 grid |
+| Motion | GSAP, ScrollTrigger and Lenis |
+| Graphics | WebGL/GLSL, 2D canvas and three.js |
 | Email | Resend, via a validated API route |
 | Hosting | Vercel, deployed from `main` |
 
-## What is in here
+## Getting started
 
-- **Three case studies** - an MSc research study, a full human-centred design
-  lifecycle project, and six years of self-directed brand and motion work
-- **Five MSc research write-ups** - short, public summaries of coursework
-  (playtesting, a human factors study, a qualitative study design, a data
-  analysis and a motion study), each on its own page under `/research`, reached
-  from a frosted folder on the homepage
-- **[Design review](https://dev-vyas-portfolio.vercel.app/play)** - a five level
-  canvas game about spotting usability problems, written for this site
-- **Interactive pieces** - the terrain landing screen, an ID card profile on a
-  lanyard, work cards that stack as you scroll, tool folders, a flipbook shelf,
-  an image gallery, before/after sliders and the wireframe prototypes on the
-  case studies. Several began as reference components and were rebuilt in the
-  site's own styles
-
-## Running locally
+**Prerequisites:** Node.js 20.9 or later (Node.js 22 LTS recommended), and npm.
 
 ```bash
-npm install
+git clone https://github.com/vyasgraphics/dev-vyas-portfolio.git
+cd dev-vyas-portfolio
+npm ci
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
 
-The contact form needs a Resend API key to send. Create `.env.local`:
+### Environment configuration
 
-```bash
+The contact form requires a Resend API key. Copy [.env.example](.env.example) to `.env.local` and supply your own key locally:
+
+```dotenv
 RESEND_API_KEY=your_key_here
 ```
 
-Everything else runs without configuration.
+Other pages run without this key. Never commit a populated environment file or API key.
 
-| Script | What it does |
-|---|---|
-| `npm run dev` | Development server on port 3000 |
-| `npm run build` | Production build |
+### Development commands
+
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run lint` | Run ESLint |
+| `npm run typecheck` | Type-check without emitting files |
+| `npm run build` | Create the production build |
 | `npm run start` | Serve the production build |
-| `npm run lint` | ESLint |
-| `npm run typecheck` | TypeScript, no emit |
 
-Deployment is automatic: every push to `main` redeploys on Vercel. Set
-`RESEND_API_KEY` in the Vercel project settings for the contact form. `.env*` is gitignored - never
-commit the key.
+Before opening a pull request, verify the relevant changes locally using lint, type-checking and a production build. See [maintenance guidance](docs/maintenance.md) for the review and deployment checklist.
 
-## Project structure
+## Repository structure
 
 ```text
-src/app/          routes: homepage, /work/*, /research/[slug], /play, /awards/*,
-                  plus the contact API route, sitemap, robots and manifest
-src/components/   page sections and interactive pieces
-src/data/         case study, research, award and profile content
-src/hooks/        scroll animation, smooth scroll and reveal hooks
-src/lib/          shared helpers (page metadata, motion, social images)
-public/assets/    compiled CSS and SCSS source, fonts, images, CV PDFs
+src/
+├── app/          # App Router routes, page metadata and contact API
+├── components/   # Page sections, UI and interactive pieces
+├── data/         # Portfolio, research, award and profile content
+├── hooks/        # Scroll, motion and reveal hooks
+├── lib/          # Shared metadata, motion and social-image helpers
+└── types/        # Shared types
+public/
+└── assets/       # CSS, SCSS, fonts, images and public CV PDFs
+docs/             # Maintenance guidance
+.github/          # Pull request template
 ```
 
 ## Accessibility
 
-The target is WCAG 2.2 AA: one `h1` per page, alt text on images, body text at
-4.5:1 contrast or better, a skip to content link, a button that pauses moving
-decoration, keyboard controls on the interactive pieces and support for the
-reduced motion setting. Pages have been checked with axe; screen reader testing
-is still to be done.
+The target is WCAG 2.2 AA. The portfolio uses a skip-to-content link, meaningful image alternatives, heading hierarchy, keyboard interaction, reduced-motion support and a control for pausing moving decoration. Pages have previously been checked with axe; screen reader testing remains to be completed. The target is not a claim of comprehensive conformance.
 
-Copy is British English throughout.
+Content uses British English.
+
+## Deployment
+
+Vercel automatically deploys changes merged into `main`. Review preview deployments before merging. Configure `RESEND_API_KEY` in the Vercel project settings if the contact form is to send email.
 
 ---
 
-© 2026 Dev Vyas. Code is available to read; the written content, case studies,
-photography and brand assets are not licensed for reuse.
+© 2026 Dev Vyas. Code is available to read; the written content, case studies, photography and brand assets are not licensed for reuse.
