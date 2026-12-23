@@ -21,7 +21,7 @@ import { personas } from "@/data/personas";
 
 export const metadata: Metadata = pageMetadata({
   title: "Move - University Exercise App",
-  description: "A team MSc concept project for an iOS exercise app: 17 questionnaire responses, Figma prototyping and usability testing with eight users.",
+  description: "A team MSc concept for an iOS exercise app, informed by 17 questionnaire responses and eight moderated sessions on an interactive prototype.",
   path: "/work/move-app",
 });
 
@@ -48,7 +48,7 @@ const STRUCTURED_DATA = {
       "@type": "CreativeWork",
       "@id": PAGE_URL,
       name: "Move - University Exercise App",
-      description: "A full human-centred design lifecycle project tackling how to get students moving despite time pressures and fear of judgement, from user research through to a proposed A/B study.",
+      description: "A team human-centred design project tackling how to get students moving despite time pressures and fear of judgement, from user research through to a proposed A/B study.",
       url: PAGE_URL,
       image: `${PAGE_URL}/opengraph-image`,
       inLanguage: "en-GB",
@@ -70,7 +70,7 @@ const STRUCTURED_DATA = {
         "UX design",
         "human-centred design",
         "user research",
-        "Figma prototyping",
+        "interactive prototyping",
         "usability testing",
       ],
     },
@@ -126,7 +126,7 @@ const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[
   },
   {
     title: "Prototyping",
-    summary: "Four screens in Figma, each one answering a specific barrier the research had named.",
+    summary: "Four screens in the interactive prototype, each addressing a barrier identified in the research.",
     bullets: [
       <>
         Smart Input and Gap Finder answer Maya&apos;s logistics paralysis by removing the mental maths of fitting a
@@ -151,7 +151,7 @@ const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[
   },
   {
     title: "Usability Testing",
-    summary: "Moderated think-aloud sessions with 8 users showed the app's most important feature was being misread.",
+    summary: "Eight moderated think-aloud sessions conducted by the team showed that users were misreading a key feature.",
     bullets: [
       <>
         Participants read <strong style={{ color: "#fff" }}>&ldquo;Quiet Mode&rdquo; as a system audio
@@ -165,7 +165,7 @@ const PROCESS_STEPS: { title: string; summary: string; bullets: React.ReactNode[
   },
   {
     title: "Iteration",
-    summary: "Renamed, re-controlled and given explicit feedback, the feature was redesigned to remove the ambiguity. The redesign has not yet been retested.",
+    summary: "I proposed the Crowd Filter. The team agreed on the change and implemented it in the prototype. We have not yet retested the revised interaction.",
     bullets: [
       <>
         &ldquo;Quiet Mode&rdquo; became <strong style={{ color: "#fff" }}>Crowd Filter</strong>, naming what it
@@ -209,7 +209,7 @@ export default function MoveAppWorkPage() {
             fontWeight: 600, marginBottom: "20px",
             paddingLeft: "16px", borderLeft: "3px solid #00DE51",
           }}>
-            The outcome: usability testing showed the one feature built to protect anxious users being read as a mute button. I redesigned it as a clearer Crowd Filter with explicit Social and Solo states. Further testing is needed to validate the revised interaction.
+            The outcome: our team found that users mistook Quiet Mode for a mute button. I proposed the Crowd Filter, which the team agreed on and implemented in the prototype using explicit Social and Solo states. Further testing is needed to validate the revision.
           </p>
           <p style={{ fontSize: "16px", color: "rgba(255,255,255,0.72)", lineHeight: 1.6, marginBottom: "24px" }}>
             A concept exercise app for University of York students. The barrier was never a lack of options. It
@@ -217,7 +217,7 @@ export default function MoveAppWorkPage() {
           </p>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", fontSize: "13px" }}>
             {/* Shared .vg-chip - see the matching note on the dissertation page. */}
-            {["UX Researcher & Designer", "2026", "Figma", "Health & Fitness"].map((t) => (
+            {["UX Researcher & Designer", "2026", "Interactive prototype", "Health & Fitness"].map((t) => (
               <span key={t} className="vg-chip">{t}</span>
             ))}
           </div>
@@ -236,14 +236,14 @@ export default function MoveAppWorkPage() {
           <div>
             <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginBottom: "8px" }}>Platform</p>
             <p style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-              iOS mobile app, Figma prototype
+              iOS mobile app concept, interactive prototype
             </p>
           </div>
           <div>
             <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginBottom: "8px" }}>Role</p>
             <p style={{ fontSize: "14px", lineHeight: 1.8, color: "rgba(255,255,255,0.72)" }}>
               UX Research &amp; Design<br />
-              Owned research and design calls
+              Recruited 6 respondents; moderated 2 sessions
             </p>
           </div>
           <div>
@@ -257,7 +257,7 @@ export default function MoveAppWorkPage() {
             <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginBottom: "8px" }}>Key Skills</p>
             <p style={{ fontSize: "14px", lineHeight: 1.8, color: "rgba(255,255,255,0.72)" }}>
               User Research · Personas<br />
-              Figma Prototyping · Usability Testing
+              Interactive Prototyping · Usability Testing
             </p>
           </div>
         </div>
@@ -272,14 +272,14 @@ export default function MoveAppWorkPage() {
               <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginBottom: "8px" }}>Research base</p>
               <p style={{ fontSize: "34px", fontWeight: 800, color: "#00DE51", lineHeight: 1, marginBottom: "8px" }}><CountUpStat value="17" /></p>
               <p style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                Questionnaire responses that moved the problem from motivation to anxiety and logistics.
+                Questionnaire responses collected by the team, including 6 participants I recruited.
               </p>
             </div>
             <div>
               <p style={{ fontSize: "11px", fontWeight: 700, letterSpacing: "0.06em", textTransform: "uppercase", color: "rgba(255,255,255,0.55)", marginBottom: "8px" }}>Tested with</p>
               <p style={{ fontSize: "34px", fontWeight: 800, color: "#00DE51", lineHeight: 1, marginBottom: "8px" }}><CountUpStat value="8" /></p>
               <p style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                Users in moderated think-aloud sessions on the Figma prototype.
+                Users in team-conducted moderated think-aloud sessions using the interactive prototype; I conducted 2 of the 8 sessions.
               </p>
             </div>
             <div>
@@ -341,7 +341,7 @@ export default function MoveAppWorkPage() {
           <SectionBox id="process" tag="Discovery to iteration">
             <h2 style={{ fontSize: "22px", fontWeight: 700, marginBottom: "12px" }}>The process</h2>
             <p style={{ fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.72)", marginBottom: "28px" }}>
-              Research came first, so weak ideas were dropped while that was cheap. Testing came before build, so the one real failure surfaced as a design problem, not an engineering one.
+              We started with research, so weaker ideas could be dropped before the screens were refined. Testing revealed a design issue before development.
             </p>
 
             <ProcessPath stages={PROCESS_STAGES} />
@@ -362,7 +362,7 @@ export default function MoveAppWorkPage() {
             {/* Relocated from a free-floating strip near the page footer -
                 see the matching note on the dissertation page. */}
             <div className="vg-recap" aria-label="Results recap">
-              {["17 questionnaire responses", "2 concepts rejected on evidence", "8 think-aloud testers", "256-user A/B study scoped"].map((stat) => (
+              {["17 questionnaire responses", "2 concepts rejected on evidence", "8 team think-aloud sessions", "256-user A/B study scoped"].map((stat) => (
                 <span key={stat} className="vg-recap-chip">{stat}</span>
               ))}
             </div>
@@ -373,8 +373,7 @@ export default function MoveAppWorkPage() {
           <SectionBox id="finding" tag="Right need, wrong label">
             <h2 style={{ fontSize: "22px", fontWeight: 700, marginBottom: "12px" }}>The key finding</h2>
             <p style={{ fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.72)", marginBottom: "20px" }}>
-              The one feature built to protect anxious users was the one nobody trusted enough to touch. In testing,
-              participants read &ldquo;Quiet Mode&rdquo; as a system audio control rather than a crowd filter. One
+              In our team testing, participants were reluctant to use the feature designed to help anxious users. They read &ldquo;Quiet Mode&rdquo; as a system audio control rather than a crowd filter. One
               tester said it outright:
             </p>
             <p style={{
@@ -387,7 +386,7 @@ export default function MoveAppWorkPage() {
             <p style={{ fontSize: "16px", lineHeight: 1.7, color: "rgba(255,255,255,0.72)", marginBottom: "20px" }}>
               The need was right; the label was wrong. Renaming it <strong style={{ color: "#fff" }}>Crowd
               Filter</strong>, swapping the toggle for an explicit Social / Solo control and adding confirmation
-              feedback fixed it without changing the idea.
+              feedback addressed that ambiguity without changing the idea. The revised interaction has not yet been retested.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "40px" }}>
               <WireframeQuietMode
@@ -434,7 +433,7 @@ export default function MoveAppWorkPage() {
                 </h3>
                 <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "8px" }}>
                   <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                    A 256-user A/B study, sized with a power calculation, to prove the redesign rather than assume it.
+                    A proposed 256-user A/B study, sized with a power calculation, to evaluate the redesign rather than assume it works.
                   </li>
                   <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
                     71% of respondents agreed to share their timetable, so automatic scheduling is realistic.
@@ -467,13 +466,13 @@ export default function MoveAppWorkPage() {
               <h2 style={{ fontSize: "22px", fontWeight: 700, marginBottom: "14px" }}>Leadership</h2>
               <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "10px" }}>
                 <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                  <strong style={{ color: "#fff" }}>Owned the research and design calls.</strong>{" "}The personas, the testing plan and the redesign that followed.
+                  <strong style={{ color: "#fff" }}>Contributed to research and design decisions.</strong>{" "}I recruited 6 of the 17 questionnaire respondents, personally conducted 2 of the 8 team testing sessions, and proposed the Crowd Filter redesign that the team agreed on and implemented in the prototype.
                 </li>
                 <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                  <strong style={{ color: "#fff" }}>Argued for subtraction over addition.</strong>{" "}A harder case to make than shipping something new, and the one the data supported.
+                  <strong style={{ color: "#fff" }}>Prioritised reducing friction.</strong>{" "}The team favoured simplifying the experience rather than adding unnecessary features.
                 </li>
                 <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                  <strong style={{ color: "#fff" }}>Made the case for dropping two concepts</strong>{" "}the team liked, and let the questionnaire settle it, not preference.
+                  <strong style={{ color: "#fff" }}>Worked from questionnaire evidence.</strong>{" "}The team dropped two concepts after reviewing user responses.
                 </li>
               </ul>
             </div>
@@ -481,7 +480,7 @@ export default function MoveAppWorkPage() {
               <h2 style={{ fontSize: "22px", fontWeight: 700, marginBottom: "14px" }}>Craft &amp; Expertise</h2>
               <ul style={{ margin: 0, paddingLeft: "18px", display: "flex", flexDirection: "column", gap: "10px" }}>
                 <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
-                  <strong style={{ color: "#fff" }}>Full HCD lifecycle.</strong>{" "}Questionnaire through to Figma prototyping and moderated think-aloud testing.
+                  <strong style={{ color: "#fff" }}>Contributed across the HCD lifecycle.</strong>{" "}Questionnaire research, interactive prototyping and moderated think-aloud testing.
                 </li>
                 <li style={{ fontSize: "14px", lineHeight: 1.6, color: "rgba(255,255,255,0.72)" }}>
                   <strong style={{ color: "#fff" }}>One pattern set, not four mockups.</strong>{" "}So a fix to one control applied across the system.
