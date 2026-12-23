@@ -27,7 +27,7 @@ export const works: Work[] = [
     role: "UX Researcher & Designer · Team of 4",
     industry: "EdTech · Health & Fitness",
     platform: "iOS Mobile",
-    tags: ["UX Research", "Figma", "iOS"],
+    tags: ["UX Research", "Interactive prototype", "iOS"],
     image: "/assets/images/section/work-2.jpg",
     logo: "/assets/images/logo/logo-dv.svg",
     link: "/work/move-app",
